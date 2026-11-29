@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Alain — Engineering Lab</title>
+  <meta name="description" content="Alain, telecommunications engineering student. Robots, embedded systems and control software, explorable in 3D: a self-balancing robot and the PerPetro XIAO voice-controlled quadruped.">
+  <meta name="theme-color" content="#0a0a0b">
+  <meta property="og:title" content="Alain — Engineering Lab">
+  <meta property="og:description" content="Robots, embedded systems and control software you can inspect in 3D.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/funnel-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/funnel-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add('js');try{var l=localStorage.getItem('lab-lang')||((navigator.language||'').slice(0,2)==='es'?'es':'en');document.documentElement.dataset.lang=l;document.documentElement.lang=l}catch(e){}</script>
+  <link rel="stylesheet" href="/src/styles/main.css">
+</head>
+<body class="page-home">
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="es">Saltar al contenido</span></a>
+
+  <header class="nav" data-nav>
+    <a class="logo" href="./" aria-label="Alain — home">alain<i>.</i><small>lab</small></a>
+    <nav class="nav__links" id="nav-links" aria-label="Primary">
+      <a href="#robots"><span lang="en">Robots</span><span lang="es">Robots</span></a>
+      <a href="#control-lab"><span lang="en">Control lab</span><span lang="es">Laboratorio</span></a>
+      <a href="#work"><span lang="en">Work</span><span lang="es">Proyectos</span></a>
+      <a href="#research"><span lang="en">Research</span><span lang="es">Documentos</span></a>
+      <a href="#about"><span lang="en">About</span><span lang="es">Sobre mí</span></a>
+    </nav>
+    <div class="nav__end">
+      <div class="lang" role="group" aria-label="Language / Idioma">
+        <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-set-lang="es" aria-pressed="false">ES</button>
+      </div>
+      <a class="btn btn--sm nav__cta" href="#contact"><span lang="en">Contact</span><span lang="es">Contacto</span></a>
+      <button class="nav__menu" type="button" aria-controls="nav-links" aria-expanded="false" data-menu><span></span><b class="sr-only">Menu</b></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================ HERO ============================ -->
+    <section class="hero" id="top" data-hero>
+      <canvas class="hero__canvas" data-hero-canvas aria-hidden="true"></canvas>
+      <div class="hero__fallback" aria-hidden="true"></div>
+      <div class="hero__copy wrap">
+        <p class="label hero__kicker" data-reveal style="--d:.1s"><span class="hero__dot"></span>
+          <span lang="en">Alain — telecommunications engineering</span><span lang="es">Alain — ingeniería en telecomunicaciones</span>
+        </p>
+        <h1 class="display hero__title" data-split>
+          <span lang="en"><span class="line">I build machines</span> <span class="line dim">that keep their balance.</span></span>
+          <span lang="es"><span class="line">Construyo máquinas</span> <span class="line dim">que no pierden el equilibrio.</span></span>
+        </h1>
+        <p class="hero__sub mono" data-reveal style="--d:.55s">
+          <span lang="en">robotics · embedded systems · control · the software around them<br>where human intuition and algorithmic precision meet</span>
+          <span lang="es">robótica · sistemas embebidos · control · el software que los rodea<br>donde la intuición humana y la precisión algorítmica se encuentran</span>
+        </p>
+        <div class="hero__cta" data-reveal style="--d:.7s">
+          <a class="btn" href="#robots"><span lang="en">Explore the robots</span><span lang="es">Explorar los robots</span>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+          <a class="btn btn--ghost" href="#contact"><span lang="en">Get in touch</span><span lang="es">Contactar</span></a>
+        </div>
+      </div>
+      <nav class="hero__index wrap" aria-label="Quick access" data-reveal style="--d:.9s">
+        <a href="#robots"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span class="label">01 <span lang="en">Robots</span><span lang="es">Robots</span></span></a>
+        <a href="#control-lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15l4-6 4 8 4-12 3 7h3"/></svg><span class="label">02 <span lang="en">Control</span><span lang="es">Control</span></span></a>
+        <a href="#work"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 4v16M4 9h16"/></svg><span class="label">03 <span lang="en">Work</span><span lang="es">Proyectos</span></span></a>
+        <a href="#research"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 11h6M9 15h6"/></svg><span class="label">04 <span lang="en">Documents</span><span lang="es">Documentos</span></span></a>
+        <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg><span class="label">05 <span lang="en">Contact</span><span lang="es">Contacto</span></span></a>
+      </nav>
+    </section>
+
+    <!-- ============================ MANIFESTO ============================ -->
+    <section class="manifesto section" aria-labelledby="manifesto-title">
+      <div class="wrap">
+        <h2 class="manifesto__text h1" id="manifesto-title" data-words>
+          <span lang="en">I don't just talk about engineering. I <span class="mark">build</span> it, measure it, and show my work.</span>
+          <span lang="es">No solo hablo de ingeniería. La <span class="mark">construyo</span>, la mido y muestro el proceso.</span>
+        </h2>
+        <ol class="pillars">
+          <li data-reveal>
+            <span class="label">01</span>
+            <h3 class="h3"><span lang="en">Engineering</span><span lang="es">Ingeniería</span></h3>
+            <p><span lang="en">Physical systems: printed chassis, motors, sensors, firmware that runs a 200 Hz control loop.</span><span lang="es">Sistemas físicos: chasis impresos, motores, sensores y firmware con un lazo de control a 200 Hz.</span></p>
+          </li>
+          <li data-reveal style="--d:.08s">
+            <span class="label">02</span>
+            <h3 class="h3"><span lang="en">Intellectual depth</span><span lang="es">Profundidad técnica</span></h3>
+            <p><span lang="en">Models before hardware: nonlinear dynamics, linearisation, stability maps, LQR comparisons.</span><span lang="es">Modelos antes del hardware: dinámica no lineal, linealización, mapas de estabilidad y comparación con LQR.</span></p>
+          </li>
+          <li data-reveal style="--d:.16s">
+            <span class="label">03</span>
+            <h3 class="h3"><span lang="en">Creative execution</span><span lang="es">Ejecución creativa</span></h3>
+            <p><span lang="en">Interfaces that make a machine legible: digital twins, live telemetry, voice control.</span><span lang="es">Interfaces que hacen legible a una máquina: gemelos digitales, telemetría en vivo y control por voz.</span></p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================ ROBOTS ============================ -->
+    <section class="robots section" id="robots" aria-labelledby="robots-title">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="label">01 — <span lang="en">Selected robots</span><span lang="es">Robots seleccionados</span></p>
+          <h2 class="h2" id="robots-title"><span lang="en">Two machines,<br><span class="dim">inspectable to the screw.</span></span><span lang="es">Dos máquinas,<br><span class="dim">inspeccionables hasta el tornillo.</span></span></h2>
+          <p class="lead"><span lang="en">Both models come from the original CAD files in my repositories. Rotate them, explode them and read the engineering behind every part.</span><span lang="es">Ambos modelos provienen de los archivos CAD originales de mis repositorios. Gíralos, despiézalos y lee la ingeniería detrás de cada pieza.</span></p>
+        </header>
+
+        <div class="bench">
+          <article class="robot-card" data-robot="balance" style="--id:var(--amber);--id-ink:#140d02">
+            <div class="robot-card__stage" data-stage>
+              <img class="robot-card__poster" src="/img/posters/balance.webp" alt="" width="1200" height="900" loading="lazy" decoding="async">
+              <div class="robot-card__frame" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="robot-card__dim num">150 × 100 MM · Ø65 MM</span></div>
+              <button class="btn btn--sm robot-card__inspect" type="button" data-inspect="balance">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 1.5l5.5 3.2v6.6L8 14.5l-5.5-3.2V4.7z"/><path d="M2.5 4.7L8 8l5.5-3.3M8 8v6.5"/></svg>
+                <span lang="en">Inspect in 3D</span><span lang="es">Inspeccionar en 3D</span></button>
+            </div>
+            <div class="robot-card__body">
+              <p class="label"><span class="tag">R—01</span> <span lang="en">Two-wheeled inverted pendulum</span><span lang="es">Péndulo invertido sobre dos ruedas</span></p>
+              <h3 class="h2 robot-card__name">Self-Balancing Robot</h3>
+              <p class="robot-card__desc"><span lang="en">An Arduino Nano / Nano ESP32 robot held upright by a cascade controller: angle PID inside a speed loop, a complementary filter on the MPU6050, and a web app with a live 3D digital twin.</span><span lang="es">Robot con Arduino Nano / Nano ESP32 que se mantiene erguido con un control en cascada: PID de ángulo dentro de un lazo de velocidad, filtro complementario sobre el MPU6050 y una app web con gemelo digital 3D en vivo.</span></p>
+              <dl class="specs">
+                <div><dt class="label">Loop</dt><dd class="num">200 Hz</dd></div>
+                <div><dt class="label">Control</dt><dd class="num">PID + v</dd></div>
+                <div><dt class="label">Model</dt><dd class="num">MATLAB</dd></div>
+                <div><dt class="label">Twin</dt><dd class="num">WebGL2</dd></div>
+              </dl>
+              <a class="btn btn--id" href="./robots/balance/" data-transition><span lang="en">Read the case study</span><span lang="es">Ver el caso de estudio</span>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+            </div>
+          </article>
+
+          <article class="robot-card" data-robot="perpetro" style="--id:var(--signal);--id-ink:#fff">
+            <div class="robot-card__stage" data-stage>
+              <img class="robot-card__poster" src="/img/posters/perpetro.webp" alt="" width="1200" height="900" loading="lazy" decoding="async">
+              <div class="robot-card__frame" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="robot-card__dim num">93 × 63 MM · 4 DOF</span></div>
+              <button class="btn btn--sm robot-card__inspect" type="button" data-inspect="perpetro">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 1.5l5.5 3.2v6.6L8 14.5l-5.5-3.2V4.7z"/><path d="M2.5 4.7L8 8l5.5-3.3M8 8v6.5"/></svg>
+                <span lang="en">Inspect in 3D</span><span lang="es">Inspeccionar en 3D</span></button>
+            </div>
+            <div class="robot-card__body">
+              <p class="label"><span class="tag">R—02</span> <span lang="en">Voice-controlled quadruped</span><span lang="es">Cuadrúpedo controlado por voz</span></p>
+              <h3 class="h2 robot-card__name">PerPetro XIAO</h3>
+              <p class="robot-card__desc"><span lang="en">A compact four-legged robot on a Seeed XIAO ESP32S3 Sense. On-device speech recognition (ESP-Skainet) wakes on “Jarvis” and turns six spoken commands into servo motion routines, from sitting to a full dance.</span><span lang="es">Un robot compacto de cuatro patas sobre un Seeed XIAO ESP32S3 Sense. El reconocimiento de voz en el dispositivo (ESP-Skainet) despierta con “Jarvis” y convierte seis comandos hablados en rutinas de movimiento de servos, desde sentarse hasta un baile completo.</span></p>
+              <dl class="specs">
+                <div><dt class="label">MCU</dt><dd class="num">ESP32-S3</dd></div>
+                <div><dt class="label">Servos</dt><dd class="num">4 × MG90S</dd></div>
+                <div><dt class="label">Voice</dt><dd class="num">6 cmds</dd></div>
+                <div><dt class="label">SDK</dt><dd class="num">ESP-IDF 5.3</dd></div>
+              </dl>
+              <a class="btn btn--id" href="./robots/perpetro/" data-transition><span lang="en">Read the case study</span><span lang="es">Ver el caso de estudio</span>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ CONTROL LAB ============================ -->
+    <section class="lab section" id="control-lab" aria-labelledby="lab-title">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="label">02 — <span lang="en">Control lab</span><span lang="es">Laboratorio de control</span></p>
+          <h2 class="h2" id="lab-title"><span lang="en">Push the robot.<br><span class="dim">Watch the controller answer.</span></span><span lang="es">Empuja el robot.<br><span class="dim">Mira cómo responde el control.</span></span></h2>
+          <p class="lead"><span lang="en">A live port of my MATLAB simulation: the nonlinear wheel-pendulum model, the MPU6050 sensor model and the firmware's exact controller, integrated at 1 kHz in your browser.</span><span lang="es">Una versión en vivo de mi simulación en MATLAB: el modelo no lineal del péndulo sobre ruedas, el modelo del sensor MPU6050 y el controlador exacto del firmware, integrados a 1 kHz en tu navegador.</span></p>
+        </header>
+        <div class="simcard" data-sim="compact">
+          <div class="simcard__scope">
+            <canvas data-sim-canvas aria-label="Simulated tilt angle over time" role="img"></canvas>
+            <div class="simcard__legend label">
+              <span><i style="--c:var(--fg)"></i><span lang="en">tilt (true)</span><span lang="es">inclinación (real)</span></span>
+              <span><i style="--c:var(--amber)"></i><span lang="en">estimate</span><span lang="es">estimación</span></span>
+              <span><i style="--c:var(--signal)"></i><span lang="en">PWM / 255</span><span lang="es">PWM / 255</span></span>
+            </div>
+          </div>
+          <div class="simcard__side">
+            <canvas class="simcard__robot" data-sim-robot aria-hidden="true"></canvas>
+            <div class="simcard__readout">
+              <div><span class="label">θ</span><b class="num" data-out="theta">0.00°</b></div>
+              <div><span class="label">PWM</span><b class="num" data-out="pwm">0</b></div>
+              <div><span class="label">x</span><b class="num" data-out="x">0.00 m</b></div>
+            </div>
+            <div class="simcard__actions">
+              <button class="btn btn--sm" type="button" data-sim-push="1"><span lang="en">Push →</span><span lang="es">Empujar →</span></button>
+              <button class="btn btn--sm btn--ghost" type="button" data-sim-push="-1"><span lang="en">← Push</span><span lang="es">← Empujar</span></button>
+              <button class="btn btn--sm btn--ghost" type="button" data-sim-reset><span lang="en">Reset</span><span lang="es">Reiniciar</span></button>
+            </div>
+            <p class="simcard__note"><span lang="en">Simulation, not hardware data. Parameters and gains: <code>robot_params.m</code> / <code>config.h</code>.</span><span lang="es">Simulación, no datos del hardware. Parámetros y ganancias: <code>robot_params.m</code> / <code>config.h</code>.</span></p>
+            <a class="btn btn--sm btn--ghost" href="./robots/balance/#control" data-transition><span lang="en">Tune the gains →</span><span lang="es">Ajustar ganancias →</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ MORE WORK ============================ -->
+    <section class="work section" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="label">03 — <span lang="en">More work</span><span lang="es">Más proyectos</span></p>
+          <h2 class="h2" id="work-title"><span lang="en">Tools, firmware<br><span class="dim">and experiments.</span></span><span lang="es">Herramientas, firmware<br><span class="dim">y experimentos.</span></span></h2>
+        </header>
+        <ul class="works">
+          <li class="work-card" data-reveal>
+            <a href="https://github.com/gttealainctorw/FlashNode" target="_blank" rel="noopener">
+              <div class="work-card__top"><span class="label">Python · PySide6 · esptool</span><span class="work-card__arrow" aria-hidden="true">↗</span></div>
+              <h3 class="h3">FlashNode</h3>
+              <p><span lang="en">An open-source Windows app that detects ESP32 boards, identifies the exact chip and erases, writes, verifies and resets MicroPython on up to three boards in parallel.</span><span lang="es">Aplicación open source para Windows que detecta placas ESP32, identifica el chip exacto y borra, escribe, verifica y reinicia MicroPython en hasta tres placas en paralelo.</span></p>
+              <dl class="work-card__facts"><div><dt class="label">Release</dt><dd class="num">v1.0.0</dd></div><div><dt class="label">Tests</dt><dd class="num">71</dd></div><div><dt class="label">Parallel</dt><dd class="num">3 boards</dd></div></dl>
+            </a>
+          </li>
+          <li class="work-card work-card--img" data-reveal style="--d:.06s">
+            <a href="https://github.com/gttealainctorw/Tamagotchi-ArduinoUNO" target="_blank" rel="noopener">
+              <img src="/img/work/alegotchi.webp" alt="Alegotchi: an Arduino Uno virtual pet with an OLED screen" loading="lazy" decoding="async" width="800" height="535">
+              <div class="work-card__top"><span class="label">AVR · C++ · SSD1306</span><span class="work-card__arrow" aria-hidden="true">↗</span></div>
+              <h3 class="h3">Alegotchi</h3>
+              <p><span lang="en">A virtual pet on an Arduino Uno that keeps its stats in EEPROM and ages through watchdog interrupts while the MCU sleeps in power-down mode.</span><span lang="es">Mascota virtual en un Arduino Uno que guarda sus estadísticas en EEPROM y envejece con interrupciones del watchdog mientras el microcontrolador duerme en modo power-down.</span></p>
+            </a>
+          </li>
+          <li class="work-card" data-reveal style="--d:.12s">
+            <a href="https://github.com/gttealainctorw/SSD1306-Animation-Engine" target="_blank" rel="noopener">
+              <div class="work-card__top"><span class="label">ESP32 · ESP8266 · PROGMEM</span><span class="work-card__arrow" aria-hidden="true">↗</span></div>
+              <h3 class="h3">SSD1306 Animation Engine</h3>
+              <p><span lang="en">A non-blocking animation player for 128×64 OLEDs: 1 KB frames in Flash, 102 frames in about 102 KB, loop, once, reverse and ping-pong modes.</span><span lang="es">Reproductor de animaciones no bloqueante para OLED de 128×64: cuadros de 1 KB en Flash, 102 cuadros en ~102 KB, modos bucle, una vez, reversa y ping-pong.</span></p>
+            </a>
+          </li>
+          <li class="work-card" data-reveal>
+            <a href="https://github.com/gttealainctorw/mediapipe-particles-three.js" target="_blank" rel="noopener">
+              <div class="work-card__top"><span class="label">MediaPipe · Three.js</span><span class="work-card__arrow" aria-hidden="true">↗</span></div>
+              <h3 class="h3"><span lang="en">Hand → 3D particles</span><span lang="es">Mano → partículas 3D</span></h3>
+              <p><span lang="en">Tracks up to two hands with MediaPipe; pinch, open-hand and two-hand gestures grab, scatter and morph 5,000 particles between six parametric shapes.</span><span lang="es">Rastrea hasta dos manos con MediaPipe; gestos de pellizco, mano abierta y dos manos mueven, dispersan y transforman 5,000 partículas entre seis formas paramétricas.</span></p>
+            </a>
+          </li>
+          <li class="work-card" data-reveal style="--d:.06s">
+            <a href="https://gttealainctorw.github.io/Hackathon-AWS/mejorada.html" target="_blank" rel="noopener">
+              <div class="work-card__top"><span class="label">SS7 · USSD · AWS</span><span class="work-card__arrow" aria-hidden="true">↗</span></div>
+              <h3 class="h3">TeleHackathon UNAM × AWS</h3>
+              <p><span lang="en">A disaster-recovery architecture to restore a telecom operator's USSD top-up and charging service with ECS Fargate, DynamoDB, Global Accelerator and SS7 over IP (SIGTRAN).</span><span lang="es">Arquitectura de recuperación ante desastres para restablecer el servicio USSD de recargas y tarificación de un operador con ECS Fargate, DynamoDB, Global Accelerator y SS7 sobre IP (SIGTRAN).</span></p>
+            </a>
+          </li>
+          <li class="work-card" data-reveal style="--d:.12s">
+            <a href="https://github.com/gttealainctorw/Poker-game" target="_blank" rel="noopener">
+              <div class="work-card__top"><span class="label">JavaScript · Monte Carlo</span><span class="work-card__arrow" aria-hidden="true">↗</span></div>
+              <h3 class="h3">Royal Poker</h3>
+              <p><span lang="en">A single-file Texas Hold'em game for 2–6 players; a Monte Carlo engine runs about 700 simulations after each round to estimate every player's chance of winning.</span><span lang="es">Texas Hold'em en un solo archivo para 2 a 6 jugadores; un motor Monte Carlo ejecuta ~700 simulaciones tras cada ronda para estimar la probabilidad de victoria.</span></p>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================ RESEARCH ============================ -->
+    <section class="research section" id="research" aria-labelledby="research-title">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="label">04 — <span lang="en">Documents &amp; research</span><span lang="es">Documentos e investigación</span></p>
+          <h2 class="h2" id="research-title"><span lang="en">The writing<br><span class="dim">behind the builds.</span></span><span lang="es">Lo escrito<br><span class="dim">detrás de cada proyecto.</span></span></h2>
+          <p class="lead"><span lang="en">Reports, models and project documentation, each linked to the repository it comes from.</span><span lang="es">Reportes, modelos y documentación de proyecto, cada uno enlazado al repositorio del que proviene.</span></p>
+        </header>
+        <ul class="docs" data-docs>
+          <li><a href="https://github.com/gttealainctorw/Perpetro-Xiao/blob/main/DOCUMENTATION/TechnicalReportPerPetroXIAO.pdf" target="_blank" rel="noopener">
+            <span class="docs__type label">Report · PDF</span>
+            <span class="docs__title"><span lang="en">PerPetro XIAO — Technical report</span><span lang="es">PerPetro XIAO — Reporte técnico</span></span>
+            <span class="docs__meta label" data-doc-meta="perpetro-report">PerPetro XIAO</span><span class="docs__go" aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/gttealainctorw/Perpetro-Xiao/blob/main/DOCUMENTATION/Requirements_List_Perpetro.xlsx.pdf" target="_blank" rel="noopener">
+            <span class="docs__type label">Requirements · PDF</span>
+            <span class="docs__title"><span lang="en">PerPetro XIAO — Requirements list</span><span lang="es">PerPetro XIAO — Lista de requerimientos</span></span>
+            <span class="docs__meta label">PerPetro XIAO</span><span class="docs__go" aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/gttealainctorw/self-balancing-robot-pid/tree/main/matlab" target="_blank" rel="noopener">
+            <span class="docs__type label">Model · MATLAB</span>
+            <span class="docs__title"><span lang="en">Wheel-pendulum dynamics, stability maps and LQR comparison</span><span lang="es">Dinámica del péndulo sobre ruedas, mapas de estabilidad y comparación con LQR</span></span>
+            <span class="docs__meta label">Self-Balancing Robot</span><span class="docs__go" aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/gttealainctorw/self-balancing-robot-pid/blob/main/docs/DESIGN_AND_TECH_RESEARCH.md" target="_blank" rel="noopener">
+            <span class="docs__type label">Research · MD</span>
+            <span class="docs__title"><span lang="en">Design and technology research for the web twin</span><span lang="es">Investigación de diseño y tecnología del gemelo web</span></span>
+            <span class="docs__meta label">Self-Balancing Robot</span><span class="docs__go" aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/gttealainctorw/self-balancing-robot-pid/blob/main/docs/IMPLEMENTATION_REPORT.md" target="_blank" rel="noopener">
+            <span class="docs__type label">Report · MD</span>
+            <span class="docs__title"><span lang="en">Implementation report: firmware, app and twin</span><span lang="es">Reporte de implementación: firmware, app y gemelo</span></span>
+            <span class="docs__meta label">Self-Balancing Robot</span><span class="docs__go" aria-hidden="true">↗</span></a></li>
+          <li><a href="https://gttealainctorw.github.io/Hackathon-AWS/mejorada.html" target="_blank" rel="noopener">
+            <span class="docs__type label">Proposal · Web</span>
+            <span class="docs__title"><span lang="en">Telecom disaster recovery on AWS (TeleHackathon UNAM × AWS)</span><span lang="es">Recuperación ante desastres de telecomunicaciones en AWS (TeleHackathon UNAM × AWS)</span></span>
+            <span class="docs__meta label">2025</span><span class="docs__go" aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================ ABOUT ============================ -->
+    <section class="about section" id="about" aria-labelledby="about-title">
+      <div class="wrap about__grid">
+        <div>
+          <p class="label">05 — <span lang="en">About</span><span lang="es">Sobre mí</span></p>
+          <h2 class="h2" id="about-title">Alain</h2>
+        </div>
+        <div class="prose about__text">
+          <p class="lead"><span lang="en">I study Telecommunications Engineering and I'm a computer technician. I like systems you can hold: microcontrollers, sensors, motors, and the math that ties them together.</span><span lang="es">Estudio Ingeniería en Telecomunicaciones y soy técnico en computación. Me gustan los sistemas que se pueden sostener en la mano: microcontroladores, sensores, motores y las matemáticas que los conectan.</span></p>
+          <p><span lang="en">I prefer to model before I solder: the balancing robot's default gains come from its MATLAB simulation, and its web app exists so the result can be measured, not just watched. I'm also interested in cybersecurity and CubeSats.</span><span lang="es">Prefiero modelar antes de soldar: las ganancias por defecto del robot equilibrista provienen de su simulación en MATLAB, y su app web existe para que el resultado se pueda medir, no solo mirar. También me interesan la ciberseguridad y los CubeSats.</span></p>
+          <ul class="stack">
+            <li class="chip">C / C++</li><li class="chip">Python</li><li class="chip">MATLAB</li><li class="chip">JavaScript</li>
+            <li class="chip">Arduino</li><li class="chip">ESP-IDF</li><li class="chip">FreeRTOS</li><li class="chip">Three.js</li>
+            <li class="chip">Raspberry Pi</li><li class="chip">LaTeX</li><li class="chip">Git</li><li class="chip">Linux</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ CONTACT ============================ -->
+    <section class="contact section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <p class="label">06 — <span lang="en">Contact</span><span lang="es">Contacto</span></p>
+        <h2 class="display contact__title" id="contact-title"><span lang="en">Let's build something <span class="mark">that balances.</span></span><span lang="es">Construyamos algo <span class="mark">que se sostenga.</span></span></h2>
+        <ul class="contact__links" data-contact>
+          <li><a class="btn" href="https://github.com/gttealainctorw" target="_blank" rel="noopener">GitHub ↗</a></li>
+          <!-- email / LinkedIn / CV are filled in from src/js/site.config.js when set -->
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__row">
+      <span>© <span data-year>2026</span> Alain · <span lang="en">Engineering lab</span><span lang="es">Laboratorio de ingeniería</span></span>
+      <span class="footer__links">
+        <a href="./typography/"><span lang="en">Type specimen</span><span lang="es">Espécimen tipográfico</span></a>
+        <a href="https://github.com/gttealainctorw" target="_blank" rel="noopener">GitHub</a>
+        <a href="./fonts/OFL-FunnelDisplay.txt"><span lang="en">Font licences</span><span lang="es">Licencias tipográficas</span></a>
+      </span>
+    </div>
+  </footer>
+  <div class="curtain" aria-hidden="true"></div>
+  <script type="module" src="/src/js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+/* ===================== 3D viewer ===================== */
+.viewer { position: relative; overflow: hidden; touch-action: none; }
+/* phones: vertical swipes keep scrolling the page, horizontal drags orbit */
+@media (pointer: coarse) { .viewer, .viewer__canvas { touch-action: pan-y; } }
+.viewer__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; outline: none; }
+.viewer__canvas:active { cursor: grabbing; }
+.viewer__overlay { position: absolute; inset: 0; pointer-events: none; }
+.viewer__leaders { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.viewer__frame { position: absolute; left: 0; top: 0; border: 1px solid color-mix(in srgb, var(--id) 65%, transparent); transition: opacity .3s; will-change: transform, width, height; }
+.viewer__frame i { position: absolute; width: 7px; height: 7px; background: var(--bg); border: 1px solid var(--id); }
+.viewer__frame i:nth-child(1) { left: -4px; top: -4px; } .viewer__frame i:nth-child(2) { right: -4px; top: -4px; }
+.viewer__frame i:nth-child(3) { left: -4px; bottom: -4px; } .viewer__frame i:nth-child(4) { right: -4px; bottom: -4px; }
+.viewer__frame-tag { position: absolute; left: -1px; bottom: calc(100% + 8px); background: var(--id); color: var(--id-ink); font-size: 10.5px; padding: 3px 7px; border-radius: 3px; letter-spacing: .05em; font-weight: 600; white-space: nowrap; }
+.viewer[data-mode="wire"] .viewer__frame { opacity: .5; }
+.viewer--compact .viewer__frame { opacity: 0; }
+
+.hotspot { position: absolute; left: 0; top: 0; pointer-events: auto; display: block; transition: opacity .3s; will-change: transform; }
+.hotspot__n {
+  position: absolute; left: 0; top: 0; translate: -50% -50%;
+  display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+  background: color-mix(in srgb, var(--bg) 80%, transparent); border: 1px solid var(--id); color: var(--fg);
+  font-size: 10px; font-weight: 600; backdrop-filter: blur(4px);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--id) 18%, transparent);
+  transition: background-color .2s, color .2s, transform .3s var(--ease);
+}
+.hotspot:hover .hotspot__n, .hotspot.is-open .hotspot__n { background: var(--id); color: var(--id-ink); transform: scale(1.08); }
+.hotspot__card {
+  position: absolute; left: 22px; top: -12px; width: max-content; max-width: 260px;
+  display: grid; gap: 6px; padding: 12px 14px; border-radius: 10px; text-align: left;
+  background: color-mix(in srgb, var(--surface) 92%, transparent); border: 1px solid var(--line-2); backdrop-filter: blur(10px);
+  font: 400 13px/1.45 var(--f-text); color: var(--fg-2);
+  opacity: 0; translate: -4px 0; pointer-events: none; transition: opacity .25s, translate .3s var(--ease);
+}
+.hotspot__card b { font: 700 14px/1.2 var(--f-display); color: var(--fg); letter-spacing: -0.01em; }
+.hotspot.is-left .hotspot__card { left: auto; right: 22px; translate: 4px 0; }
+.hotspot:hover .hotspot__card, .hotspot.is-open .hotspot__card, .hotspot:focus-visible .hotspot__card { opacity: 1; translate: 0 0; pointer-events: auto; }
+.hotspot.is-occluded .hotspot__n { opacity: .35; box-shadow: none; }
+.hotspot.is-hidden { opacity: 0; pointer-events: none; }
+.viewer--no-hotspots .hotspot { opacity: 0; pointer-events: none; }
+.viewer--failed { display: grid; place-items: center; }
+
+/* toolbar */
+.vtools { position: absolute; z-index: 4; left: 16px; right: 16px; bottom: 16px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; pointer-events: none; }
+.vtools > * { pointer-events: auto; }
+.vtools__group { display: inline-flex; gap: 4px; padding: 4px; border-radius: 12px; background: color-mix(in srgb, var(--bg) 70%, transparent); border: 1px solid var(--line); backdrop-filter: blur(12px); flex-wrap: wrap; }
+.vtools__group .chip { height: 30px; border: 0; background: transparent; padding: 0 10px; }
+.vtools__group .chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+.vtools__range { display: inline-flex; align-items: center; gap: 10px; padding: 0 12px; height: 38px; border-radius: 12px; background: color-mix(in srgb, var(--bg) 70%, transparent); border: 1px solid var(--line); backdrop-filter: blur(12px); }
+.vtools__range input { width: 120px; accent-color: var(--id); }
+.vinfo { position: absolute; z-index: 4; right: 16px; top: 16px; max-width: 280px; display: grid; gap: 4px; padding: 12px 14px; border-radius: 12px; background: color-mix(in srgb, var(--surface) 92%, transparent); border: 1px solid var(--line-2); backdrop-filter: blur(10px); font-size: 13px; color: var(--fg-2); }
+.vinfo b { font: 700 15px/1.2 var(--f-display); color: var(--fg); }
+.vlegend { position: absolute; z-index: 4; left: 16px; top: 16px; display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 10px; background: color-mix(in srgb, var(--bg) 70%, transparent); border: 1px solid var(--line); backdrop-filter: blur(10px); }
+.vlegend span { display: flex; align-items: center; gap: 8px; }
+.vlegend i { width: 10px; height: 10px; border-radius: 2px; background: var(--c); }
+.vstatus { position: absolute; inset: 0; display: grid; place-items: center; z-index: 3; pointer-events: none; transition: opacity .5s; }
+.vstatus.is-done { opacity: 0; }
+.vstatus__ring { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line-2); border-top-color: var(--id); animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 700px) {
+  .vtools { left: 10px; right: 10px; bottom: 10px; }
+  .vtools__range input { width: 90px; }
+  .vlegend { display: none; }
+  .hotspot__card { max-width: 200px; }
+}

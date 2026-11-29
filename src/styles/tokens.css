@@ -1,0 +1,136 @@
+/* ------------------------------------------------------------------
+   Fonts: self-hosted variable WOFF2 (SIL OFL 1.1, licences in /fonts)
+   Funnel Display  – display headlines (identified in reference B)
+   Funnel Sans     – body copy (companion family by the same designers)
+   JetBrains Mono  – technical labels, data, code
+------------------------------------------------------------------- */
+@font-face {
+  font-family: 'Funnel Display';
+  src: url('/fonts/funnel-display-latin-wght-normal.woff2') format('woff2-variations'),
+       url('/fonts/funnel-display-latin-wght-normal.woff2') format('woff2');
+  font-weight: 300 800;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Funnel Display';
+  src: url('/fonts/funnel-display-latin-ext-wght-normal.woff2') format('woff2');
+  font-weight: 300 800;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Funnel Sans';
+  src: url('/fonts/funnel-sans-latin-wght-normal.woff2') format('woff2');
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Funnel Sans';
+  src: url('/fonts/funnel-sans-latin-ext-wght-normal.woff2') format('woff2');
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Funnel Sans';
+  src: url('/fonts/funnel-sans-latin-wght-italic.woff2') format('woff2');
+  font-weight: 300 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 800;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/jetbrains-mono-latin-ext-wght-normal.woff2') format('woff2');
+  font-weight: 100 800;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+A720-A7FF;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* ink & paper */
+  --bg: #0a0a0b;
+  --bg-2: #101012;
+  --surface: #141416;
+  --surface-2: #1a1a1d;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-2: rgba(255, 255, 255, 0.14);
+  --fg: #f2f2ef;
+  --fg-2: #a6a6a1;
+  --fg-3: #6e6e6a;
+
+  /* signal colours */
+  --signal: #e5173f;          /* crimson: reference B highlight; also PerPetro's printed red */
+  --signal-ink: #ffffff;
+  --amber: #f0a43a;           /* balance robot identity: its gearboxes & rims */
+  --cool: #9fb7c9;
+
+  /* per-page identity (overridden on project pages) */
+  --id: var(--signal);
+  --id-ink: #fff;
+
+  /* type */
+  --f-display: 'Funnel Display', 'Funnel Sans', ui-sans-serif, system-ui, sans-serif;
+  --f-text: 'Funnel Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  /* fluid type scale (clamp: 360px → 1440px) */
+  --t-mega: clamp(3.1rem, 1.6rem + 6.6vw, 8.4rem);
+  --t-h1: clamp(2.5rem, 1.55rem + 4.2vw, 5.6rem);
+  --t-h2: clamp(2rem, 1.35rem + 2.9vw, 4rem);
+  --t-h3: clamp(1.35rem, 1.1rem + 1.05vw, 2rem);
+  --t-lead: clamp(1.12rem, 1.02rem + 0.42vw, 1.38rem);
+  --t-body: 1.0625rem;
+  --t-small: 0.9375rem;
+  --t-label: 0.71875rem;     /* 11.5px mono labels */
+
+  --track-display: -0.035em;
+  --track-h: -0.025em;
+  --track-label: 0.14em;
+
+  /* space */
+  --gutter: clamp(16px, 4vw, 48px);
+  --maxw: 1360px;
+  --radius: 14px;
+  --radius-sm: 8px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* The lab is designed dark-first; a light variant keeps contrast for viewers who ask for it. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --bg: #f3f2ee;
+    --bg-2: #ebe9e4;
+    --surface: #ffffff;
+    --surface-2: #f7f6f2;
+    --line: rgba(10, 10, 11, 0.1);
+    --line-2: rgba(10, 10, 11, 0.18);
+    --fg: #0b0b0c;
+    --fg-2: #4b4b48;
+    --fg-3: #7a7a75;
+    --signal: #d0102f;
+    --amber: #b86d00;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0a0a0b; --bg-2: #101012; --surface: #141416; --surface-2: #1a1a1d;
+  --line: rgba(255, 255, 255, 0.08); --line-2: rgba(255, 255, 255, 0.14);
+  --fg: #f2f2ef; --fg-2: #a6a6a1; --fg-3: #6e6e6a;
+  --signal: #e5173f; --amber: #f0a43a;
+}

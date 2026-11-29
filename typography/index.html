@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="Type specimen — Alain" data-title-es="Espécimen tipográfico — Alain">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Type specimen — Alain</title>
+  <meta name="description" content="The typographic system of the lab: Funnel Display, Funnel Sans and JetBrains Mono, with the evidence behind the choice.">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add('js');try{var l=localStorage.getItem('lab-lang')||((navigator.language||'').slice(0,2)==='es'?'es':'en');document.documentElement.dataset.lang=l;document.documentElement.lang=l}catch(e){}</script>
+  <link rel="stylesheet" href="/src/styles/main.css">
+  <style>
+    .spec { padding: 140px 0 80px; }
+    .spec-row { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px 40px; padding: 36px 0; border-top: 1px solid var(--line); }
+    .spec-row > .label { padding-top: 10px; }
+    .spec-row dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px 20px; margin: 18px 0 0; }
+    .spec-row dt { font: 500 10.5px/1.3 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--fg-3); }
+    .spec-row dd { margin: 2px 0 0; font: 400 13px var(--f-mono); color: var(--fg-2); }
+    .weights { display: flex; flex-wrap: wrap; gap: 6px 28px; font-family: var(--f-display); font-size: clamp(2rem, 1.4rem + 2vw, 3.2rem); letter-spacing: -0.02em; }
+    .glyphs { font-family: var(--f-display); font-weight: 700; font-size: clamp(2.2rem, 1rem + 5vw, 5.5rem); letter-spacing: -0.02em; line-height: 1; word-break: break-all; }
+    .glyphs span { color: var(--signal); }
+    .nums { font-family: var(--f-display); font-weight: 800; font-size: clamp(2.4rem, 1rem + 5vw, 5.8rem); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1; }
+    .cmp { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .cmp div { padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); display: grid; gap: 10px; }
+    .cmp div.is-chosen { border-color: var(--signal); }
+    .cmp b { font-weight: 800; font-size: 2.1rem; letter-spacing: -0.03em; line-height: 1; }
+    .cmp p { margin: 0; font-size: 13.5px; color: var(--fg-2); }
+    @font-face { font-family: 'Cmp Inter Tight'; src: url('/fonts/specimen/inter-tight.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+    @font-face { font-family: 'Cmp Hanken'; src: url('/fonts/specimen/hanken-grotesk.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+    @media (max-width: 900px) { .cmp { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 700px) { .spec-row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="nav" data-nav>
+    <a class="logo" href="../" aria-label="Alain — home">alain<i>.</i><small>lab</small></a>
+    <nav class="nav__links" id="nav-links" aria-label="Primary">
+      <a href="../#robots"><span lang="en">Robots</span><span lang="es">Robots</span></a>
+      <a href="#system"><span lang="en">System</span><span lang="es">Sistema</span></a>
+      <a href="#evidence"><span lang="en">Evidence</span><span lang="es">Evidencia</span></a>
+    </nav>
+    <div class="nav__end">
+      <div class="lang" role="group" aria-label="Language / Idioma">
+        <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-set-lang="es" aria-pressed="false">ES</button>
+      </div>
+      <button class="nav__menu" type="button" aria-controls="nav-links" aria-expanded="false" data-menu><span></span><b class="sr-only">Menu</b></button>
+    </div>
+  </header>
+
+  <main class="spec wrap" id="main">
+    <p class="label"><span lang="en">Type specimen</span><span lang="es">Espécimen tipográfico</span> · v1</p>
+    <h1 class="display" style="margin:22px 0 28px;max-width:14ch"><span lang="en">Funnel, set for <span class="mark">engineering.</span></span><span lang="es">Funnel, compuesta para <span class="mark">ingeniería.</span></span></h1>
+    <p class="lead"><span lang="en">Three families, one voice: an expressive display face for headlines, its quieter companion for reading, and a monospace for anything measured.</span><span lang="es">Tres familias, una voz: una display expresiva para titulares, su compañera más sobria para leer y una monoespaciada para todo lo que se mide.</span></p>
+
+    <section id="system" style="margin-top:72px">
+      <div class="spec-row">
+        <span class="label">Display · Funnel Display 800</span>
+        <div>
+          <p class="display" style="font-size:clamp(2.6rem,1rem + 5vw,6rem)"><span lang="en">I build machines <span class="dim">that keep their balance.</span></span><span lang="es">Construyo máquinas <span class="dim">que no pierden el equilibrio.</span></span></p>
+          <dl><div><dt>Size</dt><dd>clamp(2.2rem → 7rem)</dd></div><div><dt>Leading</dt><dd>0.90–0.98</dd></div><div><dt>Tracking</dt><dd>−0.035em</dd></div><div><dt>Use</dt><dd>H1, hero, numbers</dd></div></dl>
+        </div>
+      </div>
+      <div class="spec-row">
+        <span class="label">Heading · Funnel Display 700–800</span>
+        <div>
+          <p class="h2"><span lang="en">Why it's a cascade.</span><span lang="es">Por qué es una cascada.</span></p>
+          <p class="h3" style="margin-top:14px"><span lang="en">From a word to a wag — six commands, one queue.</span><span lang="es">De una palabra a un movimiento — seis comandos, una cola.</span></p>
+          <dl><div><dt>H2</dt><dd>2 → 4rem · −0.025em</dd></div><div><dt>H3</dt><dd>1.35 → 2rem · −0.015em</dd></div></dl>
+        </div>
+      </div>
+      <div class="spec-row">
+        <span class="label">Body · Funnel Sans 400</span>
+        <div class="prose">
+          <p><span lang="en">With voltage-driven DC motors and no encoders, an angle-only PID is unstable: the robot balances but drifts faster and faster until it falls. The fix is an outer speed loop that estimates speed from the applied PWM.</span><span lang="es">Con motores DC controlados por voltaje y sin encoders, un PID solo de ángulo es inestable: el robot se equilibra pero deriva cada vez más rápido hasta caer. La solución es un lazo externo que estima la velocidad a partir del PWM aplicado.</span></p>
+          <dl><div><dt>Size</dt><dd>17px / 1.6</dd></div><div><dt>Measure</dt><dd>≤ 66ch</dd></div><div><dt>Italic</dt><dd><em>Funnel Sans Italic</em></dd></div></dl>
+        </div>
+      </div>
+      <div class="spec-row">
+        <span class="label">Label · JetBrains Mono 500</span>
+        <div>
+          <p class="label" style="color:var(--fg)">04 — <span lang="en">Interactive 3D model</span><span lang="es">Modelo 3D interactivo</span> · CAD 7,128 TRIS · ESP-IDF 5.3.1</p>
+          <p style="margin-top:14px"><span class="tag">R—02</span> <span class="tag tag--ghost">D2 · GPIO 3 · LEDC CH0</span></p>
+          <dl><div><dt>Size</dt><dd>11.5px</dd></div><div><dt>Case</dt><dd>UPPER</dd></div><div><dt>Tracking</dt><dd>0.14em</dd></div></dl>
+        </div>
+      </div>
+      <div class="spec-row">
+        <span class="label"><span lang="en">Numerical data</span><span lang="es">Datos numéricos</span></span>
+        <div>
+          <p class="nums">248 ms · 0.99 · ±4.5°</p>
+          <p class="num" style="margin-top:16px;color:var(--fg-2)">kp 45 · kd 0.60 · ks 20 · τv 0.20 s · 200 Hz · 94.2 % @ 0.5 m</p>
+        </div>
+      </div>
+      <div class="spec-row">
+        <span class="label"><span lang="en">Weights</span><span lang="es">Pesos</span> · wght 300–800</span>
+        <div class="weights"><span style="font-weight:300">Light</span><span style="font-weight:400">Regular</span><span style="font-weight:500">Medium</span><span style="font-weight:600">Semibold</span><span style="font-weight:700">Bold</span><span style="font-weight:800">ExtraBold</span></div>
+      </div>
+      <div class="spec-row">
+        <span class="label"><span lang="en">Spanish coverage</span><span lang="es">Cobertura en español</span></span>
+        <div class="glyphs">¿¡ ÁÉÍÓÚ áéíóú Ññ Üü <span>«»</span> € — “ ”</div>
+      </div>
+    </section>
+
+    <section id="evidence" style="margin-top:48px">
+      <div class="spec-row">
+        <span class="label"><span lang="en">Identification</span><span lang="es">Identificación</span></span>
+        <div class="prose">
+          <p><span lang="en">The reference video labels its own type on screen at 0:24: <strong>“204 PX · FUNNEL DISPLAY 800”</strong>, next to cap-height and baseline guides over the words “¿por qué?”. The headlines elsewhere in the video (“CARGUE RÁPIDO.”, “PÁGINAS LEGALES.”) share its anatomy: a straight-legged R, a G with a flat bar and vertical spur, near-horizontal terminals on C and S, and a compact, slightly shifted bowl in a, e and g. Funnel Display (NORD ID and Kristian Möller) is published under the SIL Open Font License, so this is the original face, self-hosted.</span><span lang="es">El video de referencia rotula su propia tipografía en pantalla en 0:24: <strong>“204 PX · FUNNEL DISPLAY 800”</strong>, junto a guías de altura de mayúscula y línea base sobre “¿por qué?”. Los titulares del resto del video (“CARGUE RÁPIDO.”, “PÁGINAS LEGALES.”) comparten su anatomía: R de pierna recta, G con barra plana y espolón vertical, terminales casi horizontales en C y S, y el ojo compacto y ligeramente desplazado de a, e y g. Funnel Display (NORD ID y Kristian Möller) se publica bajo la SIL Open Font License, así que es la tipografía original, alojada aquí.</span></p>
+          <p><span lang="en">The monospace in the video is not labelled. JetBrains Mono was chosen as the closest licensed match for its wide uppercase, right-tailed l and clear numerals; it is an alternative, not a claimed identification.</span><span lang="es">La monoespaciada del video no está rotulada. Se eligió JetBrains Mono como la alternativa con licencia más cercana por sus mayúsculas anchas, la l con cola a la derecha y sus números claros; es una alternativa, no una identificación.</span></p>
+        </div>
+      </div>
+      <div class="spec-row">
+        <span class="label"><span lang="en">Candidates compared</span><span lang="es">Candidatas comparadas</span></span>
+        <div class="cmp">
+          <div class="is-chosen"><span class="label">Funnel Display · OFL</span><b style="font-family:'Funnel Display'">Raga ¿qué?</b><p><span lang="en">Matches the reference letter for letter; shifted stems give it movement. Chosen.</span><span lang="es">Coincide letra por letra con la referencia; sus astas desplazadas le dan movimiento. Elegida.</span></p></div>
+          <div><span class="label">Inter Tight · OFL</span><b style="font-family:'Cmp Inter Tight', sans-serif">Raga ¿qué?</b><p><span lang="en">Excellent text face, but neutral: loses the reference's character.</span><span lang="es">Excelente para texto, pero neutra: pierde el carácter de la referencia.</span></p></div>
+          <div><span class="label">Hanken Grotesk · OFL</span><b style="font-family:'Cmp Hanken', sans-serif">Raga ¿qué?</b><p><span lang="en">Used in the robot's web app; rounder and softer than the reference.</span><span lang="es">Usada en la app del robot; más redonda y suave que la referencia.</span></p></div>
+          <div><span class="label">Funnel Sans · OFL</span><b style="font-family:'Funnel Sans'">Raga ¿qué?</b><p><span lang="en">Same designers, calmer forms: chosen for body copy, not headlines.</span><span lang="es">Mismos diseñadores, formas más tranquilas: elegida para el texto, no para titulares.</span></p></div>
+        </div>
+      </div>
+      <div class="spec-row">
+        <span class="label"><span lang="en">Files</span><span lang="es">Archivos</span></span>
+        <div class="prose"><p><span lang="en">Variable WOFF2, Latin and Latin Extended subsets, self-hosted with <code>font-display: swap</code>: Funnel Display 27 kB, Funnel Sans 27 kB (+19 kB italic), JetBrains Mono 56 kB. Licences:</span><span lang="es">WOFF2 variables, subconjuntos latino y latino extendido, alojados localmente con <code>font-display: swap</code>: Funnel Display 27 kB, Funnel Sans 27 kB (+19 kB itálica), JetBrains Mono 56 kB. Licencias:</span>
+          <a href="../fonts/OFL-FunnelDisplay.txt">Funnel Display</a> · <a href="../fonts/OFL-FunnelSans.txt">Funnel Sans</a> · <a href="../fonts/OFL-JetBrainsMono.txt">JetBrains Mono</a>.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap footer__row"><span>© <span data-year>2026</span> Alain</span><span class="footer__links"><a href="../">Lab</a></span></div></footer>
+  <div class="curtain" aria-hidden="true"></div>
+  <script type="module">import { initCore } from '/src/js/core/core.js'; initCore();</script>
+</body>
+</html>

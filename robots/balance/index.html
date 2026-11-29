@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="Self-Balancing Robot — Alain" data-title-es="Robot autobalanceado — Alain">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Self-Balancing Robot — Alain</title>
+  <meta name="description" content="A two-wheeled inverted pendulum with cascade control, a MATLAB model, a live digital twin and an interactive 3D model built from the original CAD.">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/funnel-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add('js');try{var l=localStorage.getItem('lab-lang')||((navigator.language||'').slice(0,2)==='es'?'es':'en');document.documentElement.dataset.lang=l;document.documentElement.lang=l}catch(e){}</script>
+  <link rel="stylesheet" href="/src/styles/project.css">
+</head>
+<body class="page-balance" data-robot="balance">
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="es">Saltar al contenido</span></a>
+  <header class="nav" data-nav>
+    <a class="logo" href="../../" aria-label="Alain — home">alain<i>.</i><small>lab</small></a>
+    <nav class="nav__links" id="nav-links" aria-label="Primary">
+      <a href="../../#robots"><span lang="en">Robots</span><span lang="es">Robots</span></a>
+      <a href="#model"><span lang="en">3D model</span><span lang="es">Modelo 3D</span></a>
+      <a href="#control"><span lang="en">Control</span><span lang="es">Control</span></a>
+      <a href="#results"><span lang="en">Results</span><span lang="es">Resultados</span></a>
+      <a href="#links"><span lang="en">Sources</span><span lang="es">Fuentes</span></a>
+    </nav>
+    <div class="nav__end">
+      <div class="lang" role="group" aria-label="Language / Idioma">
+        <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-set-lang="es" aria-pressed="false">ES</button>
+      </div>
+      <a class="btn btn--sm nav__cta" href="../../#contact"><span lang="en">Contact</span><span lang="es">Contacto</span></a>
+      <button class="nav__menu" type="button" aria-controls="nav-links" aria-expanded="false" data-menu><span></span><b class="sr-only">Menu</b></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="phero">
+      <div class="wrap phero__grid">
+        <div>
+          <p class="label crumbs"><a href="../../" data-transition>Lab</a> / <a href="../../#robots" data-transition><span lang="en">Robots</span><span lang="es">Robots</span></a> / <span>R—01</span></p>
+          <h1 class="display phero__title" data-split><span class="line">Self-Balancing</span> <span class="line"><span class="mark">Robot</span></span></h1>
+          <p class="lead" data-reveal><span lang="en">A two-wheeled inverted pendulum that stays upright with plain DC motors and no wheel encoders. One library-free firmware runs on an Arduino Nano or a Nano ESP32; on the ESP32 it also serves its own web app with live telemetry and a 3D digital twin.</span><span lang="es">Un péndulo invertido de dos ruedas que se mantiene erguido con motores DC comunes y sin encoders. Un mismo firmware sin librerías externas corre en un Arduino Nano o una Nano ESP32; en la ESP32 además sirve su propia app web con telemetría en vivo y un gemelo digital 3D.</span></p>
+          <div class="phero__cta" data-reveal style="--d:.1s">
+            <a class="btn btn--id" href="#model"><span lang="en">Inspect the 3D model</span><span lang="es">Inspeccionar el modelo 3D</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v11M4 9l4 4 4-4"/></svg></a>
+            <a class="btn btn--ghost" href="https://github.com/gttealainctorw/self-balancing-robot-pid" target="_blank" rel="noopener"><span lang="en">Repository ↗</span><span lang="es">Repositorio ↗</span></a>
+          </div>
+        </div>
+        <div data-reveal style="--d:.15s">
+          <div class="phero__scope" data-sim="hero">
+            <canvas data-sim-canvas aria-hidden="true"></canvas>
+            <span class="label"><span lang="en">Live simulation · tilt θ(t), estimate, PWM</span><span lang="es">Simulación en vivo · inclinación θ(t), estimación, PWM</span></span>
+          </div>
+          <dl class="meta">
+            <div><dt class="label"><span lang="en">Role</span><span lang="es">Rol</span></dt><dd><span lang="en">Solo project · every commit</span><span lang="es">Proyecto individual · todos los commits</span></dd></div>
+            <div><dt class="label"><span lang="en">Year</span><span lang="es">Año</span></dt><dd>2026 · firmware 2.1.0</dd></div>
+            <div><dt class="label">Stack</dt><dd>C++ · FreeRTOS · MATLAB · WebGL2</dd></div>
+            <div><dt class="label"><span lang="en">Status</span><span lang="es">Estado</span></dt><dd><span lang="en">Board-verified; floor test of the latest fix pending</span><span lang="es">Verificado en la placa; falta la prueba en piso del último ajuste</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap pbody">
+      <nav class="toc" aria-label="Sections" data-toc>
+        <a href="#intro"><span class="num">01</span><span lang="en">Introduction</span><span lang="es">Introducción</span></a>
+        <a href="#objective"><span class="num">02</span><span lang="en">Objective</span><span lang="es">Objetivo</span></a>
+        <a href="#mechanical"><span class="num">03</span><span lang="en">Mechanical design</span><span lang="es">Diseño mecánico</span></a>
+        <a href="#model"><span class="num">04</span><span lang="en">3D model</span><span lang="es">Modelo 3D</span></a>
+        <a href="#electronics"><span class="num">05</span><span lang="en">Electronics</span><span lang="es">Electrónica</span></a>
+        <a href="#control"><span class="num">06</span><span lang="en">Control system</span><span lang="es">Sistema de control</span></a>
+        <a href="#software"><span class="num">07</span><span lang="en">Software</span><span lang="es">Software</span></a>
+        <a href="#results"><span class="num">08</span><span lang="en">Results</span><span lang="es">Resultados</span></a>
+        <a href="#challenges"><span class="num">09</span><span lang="en">Challenges</span><span lang="es">Retos</span></a>
+        <a href="#links"><span class="num">10</span><span lang="en">Sources</span><span lang="es">Fuentes</span></a>
+      </nav>
+
+      <div class="chapters">
+        <!-- 01 -->
+        <section class="chapter" id="intro">
+          <header class="chapter__head"><p class="label">01 — <span lang="en">Introduction</span><span lang="es">Introducción</span></p>
+            <h2 class="h2"><span lang="en">A pendulum that drives.</span><span lang="es">Un péndulo que se conduce.</span></h2></header>
+          <div class="prose">
+            <p><span lang="en">The robot is an inverted pendulum on two wheels: an MPU6050 measures its tilt, an Arduino closes a cascade control loop every 5 ms, and an L298N driver turns that into motor voltage. The same sketch runs on a classic Nano (tuned over the Serial Monitor) and on a Nano ESP32, where a FreeRTOS task keeps balancing ahead of WiFi.</span><span lang="es">El robot es un péndulo invertido sobre dos ruedas: una MPU6050 mide su inclinación, un Arduino cierra un lazo de control en cascada cada 5 ms y un driver L298N lo convierte en voltaje para los motores. El mismo sketch corre en un Nano clásico (sintonizado por el Monitor Serie) y en una Nano ESP32, donde una tarea de FreeRTOS mantiene el equilibrio por delante del WiFi.</span></p>
+          </div>
+          <div class="facts">
+            <div><b>200<small>Hz</small></b><span><span lang="en">control loop</span><span lang="es">lazo de control</span></span></div>
+            <div><b>0</b><span><span lang="en">external libraries</span><span lang="es">librerías externas</span></span></div>
+            <div><b>14</b><span><span lang="en">parameters tunable live</span><span lang="es">parámetros ajustables en vivo</span></span></div>
+            <div><b>50<small>Hz</small></b><span><span lang="en">telemetry to the web app</span><span lang="es">telemetría a la app web</span></span></div>
+          </div>
+        </section>
+
+        <!-- 02 -->
+        <section class="chapter" id="objective">
+          <header class="chapter__head"><p class="label">02 — <span lang="en">Objective</span><span lang="es">Objetivo</span></p>
+            <h2 class="h2"><span lang="en">Stay upright without encoders.</span><span lang="es">Mantenerse en pie sin encoders.</span></h2></header>
+          <div class="prose">
+            <p><span lang="en">The goal was a robot that balances and can be driven with ordinary TT gear motors and <strong>no wheel encoders</strong>, plus the tools to understand and tune it: a MATLAB model of the exact controller, guided calibration, an autotuner and a web app that shows what the controller is doing.</span><span lang="es">El objetivo fue un robot que se equilibre y se pueda conducir con motorreductores TT comunes y <strong>sin encoders</strong>, junto con las herramientas para entenderlo y sintonizarlo: un modelo en MATLAB del controlador exacto, calibración guiada, autosintonía y una app web que muestra lo que hace el control.</span></p>
+            <p><span lang="en">The default gains come from that simulation, so they can be tried before they ever reach the hardware.</span><span lang="es">Las ganancias por defecto salen de esa simulación, así que pueden probarse antes de llegar al hardware.</span></p>
+          </div>
+        </section>
+
+        <!-- 03 -->
+        <section class="chapter" id="mechanical">
+          <header class="chapter__head"><p class="label">03 — <span lang="en">Mechanical design</span><span lang="es">Diseño mecánico</span></p>
+            <h2 class="h2"><span lang="en">Three decks, mass up high.</span><span lang="es">Tres placas, masa en lo alto.</span></h2></header>
+          <div class="prose">
+            <p><span lang="en">The chassis is a stack of three 150 × 100 mm plates on integrated posts at (±63, ±38) mm, 48 mm and 53 mm apart. The base deck carries the two gear motors in end slots and the L298N on four bosses; the middle deck holds the controller shield; the top deck has a stepped window where the MPU6050 sits.</span><span lang="es">El chasis es una pila de tres placas de 150 × 100 mm con postes integrados en (±63, ±38) mm, separadas 48 y 53 mm. La placa base lleva los dos motorreductores en ranuras laterales y el L298N sobre cuatro soportes; la placa media sostiene el shield del controlador; la superior tiene una ventana escalonada donde va la MPU6050.</span></p>
+            <p><span lang="en">The model treats the body as one rigid pendulum: 0.55 kg with its centre of mass 70 mm above the axle and 65 mm wheels. These are documented typical values for this configuration, not measurements of a specific unit.</span><span lang="es">El modelo trata el cuerpo como un péndulo rígido: 0.55 kg con su centro de masa 70 mm sobre el eje y ruedas de 65 mm. Son valores típicos documentados para esta configuración, no mediciones de una unidad específica.</span></p>
+          </div>
+          <div class="facts">
+            <div><b>150×100<small>mm</small></b><span><span lang="en">deck plates</span><span lang="es">placas</span></span></div>
+            <div><b>Ø65<small>mm</small></b><span><span lang="en">wheels</span><span lang="es">ruedas</span></span></div>
+            <div><b>135<small>mm</small></b><span><span lang="en">height to the top deck</span><span lang="es">altura a la placa superior</span></span></div>
+            <div><b>7,128</b><span><span lang="en">CAD triangles, undecimated</span><span lang="es">triángulos CAD, sin decimar</span></span></div>
+          </div>
+        </section>
+
+        <!-- 04 -->
+        <section class="chapter" id="model">
+          <header class="chapter__head"><p class="label">04 — <span lang="en">Interactive 3D model</span><span lang="es">Modelo 3D interactivo</span></p>
+            <h2 class="h2"><span lang="en">Take it apart.</span><span lang="es">Desármalo.</span></h2></header>
+          <div class="stage" data-viewer="balance">
+            <img class="stage__poster" src="/img/posters/balance-wide.webp" alt="" loading="lazy" decoding="async">
+            <button class="btn stage__load" type="button" data-viewer-load><span lang="en">Load 3D model · 132 kB</span><span lang="es">Cargar modelo 3D · 132 kB</span></button>
+            <div class="vlegend label"><span><i style="--c:#5a5c66"></i><span lang="en">CAD geometry</span><span lang="es">Geometría CAD</span></span><span><i style="--c:#c79a2b"></i><span lang="en">Catalogue stand-ins</span><span lang="es">Modelos de catálogo</span></span></div>
+            <div class="stage__readout"><span class="label">θ <span lang="en">simulated</span><span lang="es">simulado</span></span><b data-tilt-out>0.00°</b></div>
+            <div class="vinfo" data-viewer-info hidden></div>
+            <div class="vtools">
+              <div class="vtools__group" role="group" aria-label="View">
+                <button class="chip" type="button" data-view="iso" aria-pressed="true">Iso</button>
+                <button class="chip" type="button" data-view="front"><span lang="en">Front</span><span lang="es">Frente</span></button>
+                <button class="chip" type="button" data-view="side"><span lang="en">Side</span><span lang="es">Lado</span></button>
+                <button class="chip" type="button" data-view="top"><span lang="en">Top</span><span lang="es">Arriba</span></button>
+              </div>
+              <div class="vtools__group" role="group" aria-label="Display">
+                <button class="chip" type="button" data-mode="studio" aria-pressed="true">Studio</button>
+                <button class="chip" type="button" data-mode="tech"><span lang="en">Technical</span><span lang="es">Técnico</span></button>
+                <button class="chip" type="button" data-mode="wire">Wire</button>
+              </div>
+              <label class="vtools__range label"><span lang="en">Explode</span><span lang="es">Despiece</span><input type="range" min="0" max="1" step="0.01" value="0" data-explode></label>
+              <div class="vtools__group" role="group" aria-label="Options">
+                <button class="chip" type="button" data-toggle="hotspots" aria-pressed="true"><span lang="en">Callouts</span><span lang="es">Notas</span></button>
+                <button class="chip" type="button" data-toggle="standins" aria-pressed="true"><span lang="en">Stand-ins</span><span lang="es">Catálogo</span></button>
+                <button class="chip" type="button" data-push-sim><span lang="en">Push ↯</span><span lang="es">Empujar ↯</span></button>
+              </div>
+            </div>
+          </div>
+          <p class="viewer-help"><span lang="en">Drag to orbit · scroll or pinch to zoom · click a part to identify it · “Push” runs the controller model and tilts the twin with the simulated angle (exaggerated push, real dynamics).</span><span lang="es">Arrastra para orbitar · rueda o pellizco para zoom · clic en una pieza para identificarla · “Empujar” ejecuta el modelo del controlador e inclina el gemelo con el ángulo simulado (empujón exagerado, dinámica real).</span></p>
+          <p class="note"><span lang="en">The three decks are the original CAD meshes, unmodified. Motors, wheels and boards are parametric stand-ins with catalogue dimensions from the project's twin builder, and are labelled as such; the battery is not drawn because its position is not in the CAD.</span><span lang="es">Las tres placas son las mallas CAD originales, sin modificar. Motores, ruedas y tarjetas son modelos paramétricos con medidas de catálogo del generador del gemelo del proyecto, y así se indican; la batería no se dibuja porque su posición no está en el CAD.</span></p>
+        </section>
+
+        <!-- 05 -->
+        <section class="chapter" id="electronics">
+          <header class="chapter__head"><p class="label">05 — <span lang="en">Electronics &amp; hardware</span><span lang="es">Electrónica y hardware</span></p>
+            <h2 class="h2"><span lang="en">Same wires, two boards.</span><span lang="es">Mismos cables, dos tarjetas.</span></h2></header>
+          <div class="cols">
+            <div class="prose">
+              <p><span lang="en">A 2S 18650 pack (7.4 V; 3S for 12 V motors) feeds the L298N and the Arduino's VIN through a switch, with a common ground. Both boards plug into the same Nano terminal shield, so swapping a classic Nano for a Nano ESP32 only means moving the MPU's VCC from 5 V to 3V3.</span><span lang="es">Un paquete 2S de 18650 (7.4 V; 3S para motores de 12 V) alimenta el L298N y el VIN del Arduino a través de un interruptor, con tierra común. Ambas tarjetas usan el mismo shield de terminales Nano, así que cambiar un Nano clásico por una Nano ESP32 solo implica mover el VCC de la MPU de 5 V a 3V3.</span></p>
+              <p><span lang="en">The MPU6050 is driven at register level (no library): 1 kHz sampling, its 42 Hz internal filter, ±500 °/s and ±4 g, polled at 200 Hz over 400 kHz I²C with short timeouts so a bad bus cannot stall the loop.</span><span lang="es">La MPU6050 se controla a nivel de registros (sin librería): muestreo a 1 kHz, su filtro interno de 42 Hz, ±500 °/s y ±4 g, consultada a 200 Hz por I²C a 400 kHz con tiempos de espera cortos para que un bus defectuoso no detenga el lazo.</span></p>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th><span lang="en">From</span><span lang="es">Desde</span></th><th><span lang="en">To</span><span lang="es">Hacia</span></th><th><span lang="en">Note</span><span lang="es">Nota</span></th></tr></thead>
+                <tbody>
+                  <tr><td class="num">D9 / D7 / D8</td><td>ENA / IN1 / IN2</td><td><span lang="en">Left motor, ENA jumper removed</span><span lang="es">Motor izquierdo, sin jumper ENA</span></td></tr>
+                  <tr><td class="num">D5 / D4 / D3</td><td>IN3 / IN4 / ENB</td><td><span lang="en">Right motor, ENB jumper removed</span><span lang="es">Motor derecho, sin jumper ENB</span></td></tr>
+                  <tr><td class="num">A4 / A5</td><td>MPU6050 SDA / SCL</td><td><span lang="en">Short wires</span><span lang="es">Cables cortos</span></td></tr>
+                  <tr><td class="num">5V · 3V3</td><td>MPU6050 VCC</td><td><span lang="en">Classic Nano · Nano ESP32</span><span lang="es">Nano clásico · Nano ESP32</span></td></tr>
+                  <tr><td class="num">D2</td><td>MPU6050 INT</td><td><span lang="en">Optional, unused (polled)</span><span lang="es">Opcional, sin uso (por sondeo)</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <figure class="fig fig--light"><img src="/img/balance/wiring.svg" alt="Wiring diagram: battery to L298N and Arduino VIN, motor pins D9/D7/D8 and D5/D4/D3, MPU6050 on A4/A5." loading="lazy" width="760" height="740" style="max-width:640px"><figcaption><span lang="en">Wiring diagram from the repository (docs/wiring.svg).</span><span lang="es">Diagrama de conexiones del repositorio (docs/wiring.svg).</span></figcaption></figure>
+        </section>
+
+        <!-- 06 -->
+        <section class="chapter" id="control">
+          <header class="chapter__head"><p class="label">06 — <span lang="en">Control system</span><span lang="es">Sistema de control</span></p>
+            <h2 class="h2"><span lang="en">Why it's a cascade.</span><span lang="es">Por qué es una cascada.</span></h2></header>
+          <div class="prose">
+            <p><span lang="en">With voltage-driven DC motors and no encoders, an angle-only PID is unstable: the robot balances but drifts faster and faster until it falls. In the linearised MATLAB model that controller leaves a real pole at <strong>≈ +1 s⁻¹</strong>. The fix is an outer speed loop: at constant speed the PWM is proportional to speed (back-EMF), so a low-pass filter of the applied PWM is a usable speed estimate. With <code>ks = 20</code> and <code>τv = 0.2 s</code> the slowest pole moves to <strong>≈ −3.4 s⁻¹</strong>.</span><span lang="es">Con motores DC controlados por voltaje y sin encoders, un PID solo de ángulo es inestable: el robot se equilibra pero deriva cada vez más rápido hasta caer. En el modelo linealizado de MATLAB ese controlador deja un polo real en <strong>≈ +1 s⁻¹</strong>. La solución es un lazo externo de velocidad: a velocidad constante el PWM es proporcional a la velocidad (fuerza contraelectromotriz), así que un filtro pasa-bajas del PWM aplicado es una estimación útil. Con <code>ks = 20</code> y <code>τv = 0.2 s</code> el polo más lento pasa a <strong>≈ −3.4 s⁻¹</strong>.</span></p>
+          </div>
+          <div class="flow" aria-label="Control loop">
+            <div class="flow__node"><span class="label">MPU6050</span><b><span lang="en">Gyro + accel</span><span lang="es">Giro + acel</span></b><span><span lang="en">calibrated axes, any mounting</span><span lang="es">ejes calibrados, cualquier montaje</span></span></div>
+            <span class="flow__arrow">→</span>
+            <div class="flow__node"><span class="label">α = 0.99</span><b><span lang="en">Complementary filter</span><span lang="es">Filtro complementario</span></b><span>angle = α(angle + ω·dt) + (1−α)·acc</span></div>
+            <span class="flow__arrow">→</span>
+            <div class="flow__node flow__node--id"><span class="label">kp 45 · kd 0.6</span><b><span lang="en">Angle PID</span><span lang="es">PID de ángulo</span></b><span><span lang="en">D term from the filtered gyro, not a derivative</span><span lang="es">Término D del giroscopio filtrado, no de una derivada</span></span></div>
+            <span class="flow__arrow">→</span>
+            <div class="flow__node"><span class="label">minpwm 28 · db 2</span><b><span lang="en">Friction compensation</span><span lang="es">Compensación de fricción</span></b><span>→ L298N → <span lang="en">motors</span><span lang="es">motores</span></span></div>
+          </div>
+          <div class="flow">
+            <div class="flow__node"><span class="label"><span lang="en">Joystick</span><span lang="es">Joystick</span></span><b>vRef</b><span><span lang="en">slew-limited drive command</span><span lang="es">comando con límite de pendiente</span></span></div>
+            <span class="flow__arrow">→</span>
+            <div class="flow__node flow__node--id"><span class="label">ks 20 · τv 0.2 s</span><b><span lang="en">Speed loop (outer)</span><span lang="es">Lazo de velocidad (externo)</span></b><span><span lang="en">vEst = low-pass(PWM) → target angle, ±10° max lean</span><span lang="es">vEst = pasa-bajas(PWM) → ángulo objetivo, inclinación máx. ±10°</span></span></div>
+            <span class="flow__arrow">→</span>
+            <div class="flow__node"><span class="label"><span lang="en">safety</span><span lang="es">seguridad</span></span><b><span lang="en">Latch breaker</span><span lang="es">Rompe-enclavamiento</span></b><span><span lang="en">saturated 250 ms while upright → reset the outer loop</span><span lang="es">saturado 250 ms estando erguido → reinicia el lazo externo</span></span></div>
+          </div>
+
+          <h3 class="h3" style="margin-top:48px"><span lang="en">Try it: the controller in your browser</span><span lang="es">Pruébalo: el controlador en tu navegador</span></h3>
+          <div class="simlab" data-sim="lab">
+            <div class="simlab__scope">
+              <canvas data-sim-canvas role="img" aria-label="Simulated tilt, estimated tilt and PWM over the last 10 seconds"></canvas>
+              <div class="simcard__legend label">
+                <span><i style="--c:var(--fg)"></i><span lang="en">tilt (true)</span><span lang="es">inclinación (real)</span></span>
+                <span><i style="--c:var(--amber)"></i><span lang="en">estimate</span><span lang="es">estimación</span></span>
+                <span><i style="--c:var(--signal)"></i>PWM / 255</span>
+              </div>
+            </div>
+            <div class="simlab__panel">
+              <canvas class="simcard__robot" data-sim-robot aria-hidden="true"></canvas>
+              <div class="simcard__readout">
+                <div><span class="label">θ</span><b class="num" data-out="theta">0.00°</b></div>
+                <div><span class="label"><span lang="en">target</span><span lang="es">objetivo</span></span><b class="num" data-out="tgt">0.00°</b></div>
+                <div><span class="label">PWM</span><b class="num" data-out="pwm">0</b></div>
+              </div>
+              <label class="gain"><span class="label">kp</span><input type="range" min="10" max="100" step="1" value="45" data-gain="kp"><output data-gain-out="kp">45</output></label>
+              <label class="gain"><span class="label">kd</span><input type="range" min="0" max="2" step="0.05" value="0.6" data-gain="kd"><output data-gain-out="kd">0.60</output></label>
+              <label class="gain"><span class="label">ks</span><input type="range" min="0" max="40" step="1" value="20" data-gain="ks"><output data-gain-out="ks">20</output></label>
+              <label class="gain"><span class="label"><span lang="en">drive</span><span lang="es">avance</span></span><input type="range" min="-1" max="1" step="0.05" value="0" data-sim-drive><output>±1</output></label>
+              <div class="simcard__actions">
+                <button class="btn btn--sm" type="button" data-sim-push="1"><span lang="en">Push →</span><span lang="es">Empujar →</span></button>
+                <button class="btn btn--sm btn--ghost" type="button" data-sim-push="-1"><span lang="en">← Push</span><span lang="es">← Empujar</span></button>
+                <button class="btn btn--sm btn--ghost" type="button" data-sim-reset><span lang="en">Reset</span><span lang="es">Reiniciar</span></button>
+              </div>
+              <p class="simcard__note simlab__status" data-sim-status><span lang="en">Set <code>ks</code> to 0 to see the angle-only controller drift and fall.</span><span lang="es">Pon <code>ks</code> en 0 para ver cómo el control solo de ángulo deriva y cae.</span></p>
+            </div>
+          </div>
+          <p class="note"><span lang="en">This is a line-by-line JavaScript port of <code>robot_dynamics.m</code>, <code>controller_step.m</code> and the sensor model in <code>simulate_robot.m</code>: nonlinear plant integrated with RK4 at 1 kHz, MPU6050 filter, noise and gyro bias, controller at 200 Hz with integer PWM. On the documented scenario it reproduces the model's stated results (≈ 0.14 m/s at 60 % joystick, push recovery under 4.5°). It is a simulation, not hardware data.</span><span lang="es">Es una traducción línea por línea a JavaScript de <code>robot_dynamics.m</code>, <code>controller_step.m</code> y el modelo de sensor de <code>simulate_robot.m</code>: planta no lineal integrada con RK4 a 1 kHz, filtro, ruido y sesgo de la MPU6050, y controlador a 200 Hz con PWM entero. En el escenario documentado reproduce los resultados declarados del modelo (≈ 0.14 m/s con joystick al 60 %, recuperación de un empujón con menos de 4.5°). Es una simulación, no datos del hardware.</span></p>
+        </section>
+
+        <!-- 07 -->
+        <section class="chapter" id="software">
+          <header class="chapter__head"><p class="label">07 — <span lang="en">Software &amp; algorithms</span><span lang="es">Software y algoritmos</span></p>
+            <h2 class="h2"><span lang="en">Tools to see the controller.</span><span lang="es">Herramientas para ver el control.</span></h2></header>
+          <div class="cols">
+            <div class="prose">
+              <p><strong><span lang="en">Guided calibration.</span><span lang="es">Calibración guiada.</span></strong> <span lang="en">Gyro bias at power-up, then “upright” and “forward” poses; the axes are orthonormalised, so the MPU can be mounted rotated or sideways.</span><span lang="es">Sesgo del giroscopio al encender y luego poses “erguido” y “adelante”; los ejes se ortonormalizan, así que la MPU puede montarse girada o de lado.</span></p>
+              <p><strong><span lang="en">Safety.</span><span lang="es">Seguridad.</span></strong> <span lang="en">Motors cut beyond 40°, automatic restart within 3° for 0.4 s, a drive lock with ownership that closes on link loss, page blur or a fall, and a 0.6 s command watchdog.</span><span lang="es">Motores cortados más allá de 40°, reinicio automático dentro de 3° por 0.4 s, bloqueo de conducción con propietario que se cierra al perder enlace, al cambiar de página o al caer, y un watchdog de comandos de 0.6 s.</span></p>
+            </div>
+            <div class="prose">
+              <p><strong><span lang="en">Autotune.</span><span lang="es">Autosintonía.</span></strong> <span lang="en">While balancing, each gain set is scored for 4 s and kp, kd, ks are changed one at a time; a change is kept only if the cost drops by more than 7 %:</span><span lang="es">Mientras se equilibra, cada juego de ganancias se evalúa 4 s y kp, kd, ks se cambian de uno en uno; un cambio se conserva solo si el costo baja más de 7 %:</span></p>
+              <pre class="code"><b>J</b> = rms(angle error) + 0.04·rms(ΔPWM)
+  + 3·rms(vEst) + 5·(time saturated)</pre>
+            </div>
+          </div>
+          <p class="prose"><span lang="en">On the Nano ESP32 the robot serves a two-page app from its own flash: <strong>Control</strong> (joystick, Xbox controller via the Gamepad API, E-STOP, live tuning) and a read-only <strong>Statistics</strong> page with 50 Hz stacked charts, CSV recordings and a custom WebGL2 digital twin of about 4 kB.</span><span lang="es">En la Nano ESP32 el robot sirve una app de dos páginas desde su propia flash: <strong>Control</strong> (joystick, control Xbox con la Gamepad API, paro de emergencia, sintonía en vivo) y una página de <strong>Estadísticas</strong> de solo lectura con gráficas apiladas a 50 Hz, grabaciones CSV y un gemelo digital WebGL2 propio de unos 4 kB.</span></p>
+          <div class="figs">
+            <figure class="fig"><img src="/img/balance/statistics.webp" alt="Statistics page with the annotated digital twin and live readouts" loading="lazy" width="800" height="455"><figcaption><span lang="en">Statistics page: annotated twin. Captured against the development server's simulated robot.</span><span lang="es">Página de Estadísticas: gemelo anotado. Capturada contra el robot simulado del servidor de desarrollo.</span></figcaption></figure>
+            <figure class="fig"><img src="/img/balance/signals.webp" alt="Stacked signal charts: pitch and target, PID terms, motor command, pitch rate" loading="lazy" width="800" height="506"><figcaption><span lang="en">Stacked signals with the P, I and D terms. Simulated data.</span><span lang="es">Señales apiladas con los términos P, I y D. Datos simulados.</span></figcaption></figure>
+          </div>
+        </section>
+
+        <!-- 08 -->
+        <section class="chapter" id="results">
+          <header class="chapter__head"><p class="label">08 — <span lang="en">Results</span><span lang="es">Resultados</span></p>
+            <h2 class="h2"><span lang="en">What is verified, and where.</span><span lang="es">Qué está verificado, y dónde.</span></h2></header>
+          <div class="cols">
+            <div>
+              <p class="label" style="margin-bottom:12px"><span lang="en">In simulation (MATLAB model)</span><span lang="es">En simulación (modelo MATLAB)</span></p>
+              <div class="facts" style="margin-top:0">
+                <div><b>&lt; 4.5°</b><span><span lang="en">tilt to recover from a push</span><span lang="es">inclinación al recuperarse de un empujón</span></span></div>
+                <div><b>±30–50<small>%</small></b><span><span lang="en">mass, height, motor and battery changes survived</span><span lang="es">cambios de masa, altura, motor y batería tolerados</span></span></div>
+                <div><b>0.14<small>m/s</small></b><span><span lang="en">at 60 % joystick</span><span lang="es">con joystick al 60 %</span></span></div>
+              </div>
+            </div>
+            <div class="prose">
+              <p class="label" style="margin-bottom:12px"><span lang="en">On the real Nano ESP32</span><span lang="es">En la Nano ESP32 real</span></p>
+              <p><span lang="en">Verified over USB serial: the board boots, finds the MPU6050 and calibrates; the web server returns all 10 resources; telemetry arrives exactly 20 ms apart; the drive lock refuses commands while locked and locks itself after 2 s without a command.</span><span lang="es">Verificado por USB serie: la tarjeta arranca, encuentra la MPU6050 y calibra; el servidor web devuelve los 10 recursos; la telemetría llega exactamente cada 20 ms; el bloqueo de conducción rechaza comandos mientras está activo y se bloquea solo tras 2 s sin comandos.</span></p>
+              <p><span lang="en"><strong>Still open:</strong> a floor test of the latest balancing fix (the speed-loop latch breaker), driving the real robot from the app, and a physical Xbox controller. Quantitative balancing performance on hardware is not documented yet.</span><span lang="es"><strong>Pendiente:</strong> una prueba en piso del último ajuste de equilibrio (el rompe-enclavamiento del lazo de velocidad), conducir el robot real desde la app y un control Xbox físico. El desempeño cuantitativo del equilibrio en hardware aún no está documentado.</span></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 09 -->
+        <section class="chapter" id="challenges">
+          <header class="chapter__head"><p class="label">09 — <span lang="en">Technical challenges</span><span lang="es">Retos técnicos</span></p>
+            <h2 class="h2"><span lang="en">The interesting failures.</span><span lang="es">Las fallas interesantes.</span></h2></header>
+          <ol class="pillars" style="margin-top:0">
+            <li><span class="label">01</span><h3 class="h3"><span lang="en">No encoders</span><span lang="es">Sin encoders</span></h3><p><span lang="en">Speed has to be inferred from the motor command. The app labels wheel motion and speed as estimates and never reports them in m/s.</span><span lang="es">La velocidad se infiere del comando a los motores. La app marca el movimiento de ruedas y la velocidad como estimaciones y nunca las reporta en m/s.</span></p></li>
+            <li><span class="label">02</span><h3 class="h3"><span lang="en">A loop that feeds itself</span><span lang="es">Un lazo que se retroalimenta</span></h3><p><span lang="en">When the robot is held or its wheels are blocked, the PWM-based speed estimate grows on its own. A latch breaker resets the outer loop after 250 ms of saturation near upright.</span><span lang="es">Cuando el robot se sostiene o se bloquean las ruedas, la estimación de velocidad basada en PWM crece sola. Un rompe-enclavamiento reinicia el lazo externo tras 250 ms de saturación cerca de la vertical.</span></p></li>
+            <li><span class="label">03</span><h3 class="h3"><span lang="en">A web app with no internet</span><span lang="es">Una app web sin internet</span></h3><p><span lang="en">The robot's own access point has no internet, so everything is self-hosted from about 2 MB of flash: tiny canvas charts, Latin-subset fonts and a custom 3D renderer instead of a framework.</span><span lang="es">El punto de acceso del robot no tiene internet, así que todo se aloja en ~2 MB de flash: gráficas canvas ligeras, fuentes con subconjunto latino y un renderizador 3D propio en lugar de un framework.</span></p></li>
+          </ol>
+        </section>
+
+        <!-- 10 -->
+        <section class="chapter" id="links">
+          <header class="chapter__head"><p class="label">10 — <span lang="en">Repository &amp; documentation</span><span lang="es">Repositorio y documentación</span></p>
+            <h2 class="h2"><span lang="en">Read the source.</span><span lang="es">Lee la fuente.</span></h2></header>
+          <ul class="docs">
+            <li><a href="https://github.com/gttealainctorw/self-balancing-robot-pid" target="_blank" rel="noopener"><span class="docs__type label">Repo · GitHub</span><span class="docs__title">self-balancing-robot-pid</span><span class="docs__meta label">MIT</span><span class="docs__go" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://github.com/gttealainctorw/self-balancing-robot-pid/tree/main/matlab" target="_blank" rel="noopener"><span class="docs__type label">Model · MATLAB</span><span class="docs__title"><span lang="en">Dynamics, simulation, stability maps, LQR</span><span lang="es">Dinámica, simulación, mapas de estabilidad, LQR</span></span><span class="docs__meta label">matlab/</span><span class="docs__go" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://matlab.mathworks.com/open/github/v1?repo=gttealainctorw/self-balancing-robot-pid&amp;file=matlab/simulate_robot.m" target="_blank" rel="noopener"><span class="docs__type label">Run · MATLAB Online</span><span class="docs__title"><span lang="en">Open simulate_robot.m in the browser</span><span lang="es">Abrir simulate_robot.m en el navegador</span></span><span class="docs__meta label">MathWorks</span><span class="docs__go" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://github.com/gttealainctorw/self-balancing-robot-pid/blob/main/firmware/balance_robot/balance_robot.ino" target="_blank" rel="noopener"><span class="docs__type label">Firmware · C++</span><span class="docs__title">balance_robot.ino · config.h</span><span class="docs__meta label">v2.1.0</span><span class="docs__go" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://github.com/gttealainctorw/self-balancing-robot-pid/blob/main/docs/IMPLEMENTATION_REPORT.md" target="_blank" rel="noopener"><span class="docs__type label">Report · MD</span><span class="docs__title"><span lang="en">Implementation report and test log</span><span lang="es">Reporte de implementación y bitácora de pruebas</span></span><span class="docs__meta label">docs/</span><span class="docs__go" aria-hidden="true">↗</span></a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <a class="next wrap" href="../perpetro/" data-transition style="--next-id:var(--signal)">
+      <p class="label"><span lang="en">Next robot</span><span lang="es">Siguiente robot</span> — R—02</p>
+      <span class="display next__title">PerPetro XIAO <span class="next__arrow">→</span></span>
+    </a>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__row">
+      <span>© <span data-year>2026</span> Alain</span>
+      <span class="footer__links"><a href="../../" data-transition>Lab</a><a href="../../typography/"><span lang="en">Type specimen</span><span lang="es">Espécimen tipográfico</span></a></span>
+    </div>
+  </footer>
+  <div class="curtain" aria-hidden="true"></div>
+  <script type="module" src="/src/js/project.js"></script>
+</body>
+</html>

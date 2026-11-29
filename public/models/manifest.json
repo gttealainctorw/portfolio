@@ -1,0 +1,18 @@
+{
+  "balance": {
+    "file": "models/balance.glb",
+    "bytes": 132224,
+    "rawBytes": 415412,
+    "raw_glb_bytes": 415412,
+    "cad_triangles": 7128,
+    "standin_triangles": 4624
+  },
+  "perpetro": {
+    "file": "models/perpetro.glb",
+    "bytes": 96428,
+    "rawBytes": 390004,
+    "raw_glb_bytes": 390004,
+    "cad_triangles": 12788,
+    "limb_instances": 4
+  }
+}

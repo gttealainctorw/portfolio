@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<title>Poster capture (dev only)</title>
+<link rel="stylesheet" href="/src/styles/main.css">
+<style>
+  body { padding: 20px; }
+  .cap { position: relative; margin-bottom: 20px; outline: 1px dashed #333; --id: #f0a43a; }
+  #log { font: 12px/1.5 monospace; white-space: pre; color: #aaa; }
+</style>
+</head>
+<body>
+<div id="host"></div>
+<pre id="log"></pre>
+<script type="module">
+  // Renders each robot viewer at a fixed size and saves WebP posters via the dev-only
+  // /__capture endpoint (tools/vite-plugin-capture.js). Run: open /tools/capture.html in `npm run dev`.
+  import { createViewer } from '/src/js/viewer/viewer.js';
+  import { CONFIGS } from '/src/js/viewer/configs.js';
+  const log = (m) => { document.getElementById('log').textContent += m + '\n'; };
+  const jobs = [
+    { robot: 'balance', name: 'balance.webp', w: 1200, h: 900, view: 'iso' },
+    { robot: 'balance', name: 'balance-wide.webp', w: 1600, h: 900, view: 'iso' },
+    { robot: 'perpetro', name: 'perpetro.webp', w: 1200, h: 900, view: 'iso' },
+    { robot: 'perpetro', name: 'perpetro-wide.webp', w: 1600, h: 900, view: 'iso' },
+  ];
+  for (const job of jobs) {
+    const el = document.createElement('div');
+    el.className = 'cap';
+    // render at 2x CSS size via devicePixelRatio-independent sizing: CSS size = target / dpr
+    const dpr = window.devicePixelRatio || 1;
+    el.style.width = `${job.w / Math.min(dpr, 2)}px`;
+    el.style.height = `${job.h / Math.min(dpr, 2)}px`;
+    document.getElementById('host').append(el);
+    const v = await createViewer(el, CONFIGS[job.robot], { reducedMotion: true, compact: job.w < 1400 });
+    v.setHotspots(false);
+    v.goView(job.view, true);
+    const d = v.debug;
+    if (d.dust) d.dust.visible = false;
+    if (d.grid) d.grid.visible = false;   // the page draws its own floor glow; the grid only adds bytes
+    await new Promise((r) => setTimeout(r, 400));
+    d.renderer.render(d.scene, d.camera);
+    const blob = await new Promise((res) => d.renderer.domElement.toBlob(res, 'image/webp', 0.9));
+    const r = await fetch(`/__capture?name=${job.name}`, { method: 'POST', body: blob });
+    log(`${job.name}: ${d.renderer.domElement.width}x${d.renderer.domElement.height}, ${Math.round(blob.size / 1024)} KB -> ${r.status}`);
+    v.dispose();
+    el.remove();
+  }
+  log('done');
+</script>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="PerPetro XIAO — Alain" data-title-es="PerPetro XIAO — Alain">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PerPetro XIAO — Alain</title>
+  <meta name="description" content="A compact voice-controlled quadruped on a XIAO ESP32-S3 Sense: on-device speech recognition, smooth servo motion, and an interactive 3D model from the original STL files.">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/funnel-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add('js');try{var l=localStorage.getItem('lab-lang')||((navigator.language||'').slice(0,2)==='es'?'es':'en');document.documentElement.dataset.lang=l;document.documentElement.lang=l}catch(e){}</script>
+  <link rel="stylesheet" href="/src/styles/project.css">
+</head>
+<body class="page-perpetro" data-robot="perpetro">
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="es">Saltar al contenido</span></a>
+  <header class="nav" data-nav>
+    <a class="logo" href="../../" aria-label="Alain — home">alain<i>.</i><small>lab</small></a>
+    <nav class="nav__links" id="nav-links" aria-label="Primary">
+      <a href="../../#robots"><span lang="en">Robots</span><span lang="es">Robots</span></a>
+      <a href="#model"><span lang="en">3D model</span><span lang="es">Modelo 3D</span></a>
+      <a href="#software"><span lang="en">Voice</span><span lang="es">Voz</span></a>
+      <a href="#results"><span lang="en">Results</span><span lang="es">Resultados</span></a>
+      <a href="#links"><span lang="en">Sources</span><span lang="es">Fuentes</span></a>
+    </nav>
+    <div class="nav__end">
+      <div class="lang" role="group" aria-label="Language / Idioma">
+        <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-set-lang="es" aria-pressed="false">ES</button>
+      </div>
+      <a class="btn btn--sm nav__cta" href="../../#contact"><span lang="en">Contact</span><span lang="es">Contacto</span></a>
+      <button class="nav__menu" type="button" aria-controls="nav-links" aria-expanded="false" data-menu><span></span><b class="sr-only">Menu</b></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="phero">
+      <div class="wrap phero__grid">
+        <div>
+          <p class="label crumbs"><a href="../../" data-transition>Lab</a> / <a href="../../#robots" data-transition><span lang="en">Robots</span><span lang="es">Robots</span></a> / <span>R—02</span></p>
+          <h1 class="display phero__title" data-split><span class="line">PerPetro</span> <span class="line"><span class="mark">XIAO</span></span></h1>
+          <p class="lead" data-reveal><span lang="en">A compact, 3D-printed quadruped that obeys spoken commands. After the wake word “Jarvis” it recognises six commands entirely on a Seeed XIAO ESP32-S3 Sense, with no cloud connection, and answers with choreographed leg motion.</span><span lang="es">Un cuadrúpedo compacto impreso en 3D que obedece comandos de voz. Tras la palabra de activación “Jarvis” reconoce seis comandos directamente en una Seeed XIAO ESP32-S3 Sense, sin conexión a la nube, y responde con movimientos coreografiados de sus patas.</span></p>
+          <div class="phero__cta" data-reveal style="--d:.1s">
+            <a class="btn btn--id" href="#model"><span lang="en">Make it move in 3D</span><span lang="es">Hazlo moverse en 3D</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v11M4 9l4 4 4-4"/></svg></a>
+            <a class="btn btn--ghost" href="https://github.com/gttealainctorw/Perpetro-Xiao" target="_blank" rel="noopener"><span lang="en">Repository ↗</span><span lang="es">Repositorio ↗</span></a>
+          </div>
+          <dl class="meta" style="margin-top:36px">
+            <div><dt class="label"><span lang="en">Role</span><span lang="es">Rol</span></dt><dd><span lang="en">Solo project · report author, sole committer</span><span lang="es">Proyecto individual · autor del reporte, único committer</span></dd></div>
+            <div><dt class="label"><span lang="en">Context</span><span lang="es">Contexto</span></dt><dd><span lang="en">UNAM Facultad de Ingeniería · May 2026</span><span lang="es">UNAM Facultad de Ingeniería · mayo 2026</span></dd></div>
+            <div><dt class="label">Stack</dt><dd>ESP-IDF 5.3.1 · ESP-SR · FreeRTOS</dd></div>
+            <div><dt class="label"><span lang="en">Budget</span><span lang="es">Presupuesto</span></dt><dd>≈ 1,400 MXN <span class="dim">/ 1,500</span></dd></div>
+          </dl>
+        </div>
+        <figure class="phero__photo" data-reveal style="--d:.15s">
+          <img src="/img/perpetro/robot.webp" srcset="/img/perpetro/robot-800.webp 800w, /img/perpetro/robot.webp 1310w" sizes="(max-width: 900px) 100vw, 45vw" alt="PerPetro XIAO: a white and red 3D-printed quadruped with two red ears and four white legs" width="1310" height="1201" fetchpriority="high">
+          <figcaption class="label"><span lang="en">Assembled robot · white and red PLA</span><span lang="es">Robot ensamblado · PLA blanco y rojo</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="wrap pbody">
+      <nav class="toc" aria-label="Sections" data-toc>
+        <a href="#intro"><span class="num">01</span><span lang="en">Introduction</span><span lang="es">Introducción</span></a>
+        <a href="#objective"><span class="num">02</span><span lang="en">Objective</span><span lang="es">Objetivo</span></a>
+        <a href="#mechanical"><span class="num">03</span><span lang="en">Mechanical design</span><span lang="es">Diseño mecánico</span></a>
+        <a href="#model"><span class="num">04</span><span lang="en">3D model</span><span lang="es">Modelo 3D</span></a>
+        <a href="#electronics"><span class="num">05</span><span lang="en">Electronics</span><span lang="es">Electrónica</span></a>
+        <a href="#control"><span class="num">06</span><span lang="en">Motion control</span><span lang="es">Control de movimiento</span></a>
+        <a href="#software"><span class="num">07</span><span lang="en">Software</span><span lang="es">Software</span></a>
+        <a href="#results"><span class="num">08</span><span lang="en">Results</span><span lang="es">Resultados</span></a>
+        <a href="#challenges"><span class="num">09</span><span lang="en">Challenges</span><span lang="es">Retos</span></a>
+        <a href="#links"><span class="num">10</span><span lang="en">Sources</span><span lang="es">Fuentes</span></a>
+      </nav>
+
+      <div class="chapters">
+        <section class="chapter" id="intro">
+          <header class="chapter__head"><p class="label">01 — <span lang="en">Introduction</span><span lang="es">Introducción</span></p>
+            <h2 class="h2"><span lang="en">Say “Jarvis”. It listens.</span><span lang="es">Di “Jarvis”. Escucha.</span></h2></header>
+          <div class="prose">
+            <p><span lang="en">PerPetro XIAO is a four-legged robot whose whole voice interface runs on a thumb-sized board. The XIAO ESP32-S3 Sense captures audio with its built-in PDM microphone, detects the wake word, classifies the command and drives four MG90S servos, all locally, with no network.</span><span lang="es">PerPetro XIAO es un robot de cuatro patas cuya interfaz de voz completa corre en una tarjeta del tamaño de un pulgar. La XIAO ESP32-S3 Sense capta audio con su micrófono PDM integrado, detecta la palabra de activación, clasifica el comando y mueve cuatro servos MG90S, todo localmente, sin red.</span></p>
+          </div>
+          <div class="facts">
+            <div><b>6</b><span><span lang="en">voice commands</span><span lang="es">comandos de voz</span></span></div>
+            <div><b>248<small>ms</small></b><span><span lang="en">mean voice-to-motion latency (reported)</span><span lang="es">latencia media voz-movimiento (reportada)</span></span></div>
+            <div><b>4<small>DOF</small></b><span><span lang="en">one servo per leg</span><span lang="es">un servo por pata</span></span></div>
+            <div><b>0</b><span><span lang="en">cloud services</span><span lang="es">servicios en la nube</span></span></div>
+          </div>
+        </section>
+
+        <section class="chapter" id="objective">
+          <header class="chapter__head"><p class="label">02 — <span lang="en">Objective</span><span lang="es">Objetivo</span></p>
+            <h2 class="h2"><span lang="en">Autonomous, smooth, reproducible.</span><span lang="es">Autónomo, suave, reproducible.</span></h2></header>
+          <div class="cols">
+            <div class="prose"><p><span lang="en">The goal was a fully autonomous voice-controlled robot under a 1,500 MXN budget, developed for the course <em>Fundamentos Prácticos de Electrónica</em> at UNAM's Facultad de Ingeniería over an eight-stage, four-week design process.</span><span lang="es">El objetivo fue un robot controlado por voz totalmente autónomo con presupuesto menor a 1,500 MXN, desarrollado para la materia <em>Fundamentos Prácticos de Electrónica</em> en la Facultad de Ingeniería de la UNAM, en un proceso de diseño de ocho etapas y cuatro semanas.</span></p></div>
+            <ol class="table" style="list-style:none;padding:0;margin:0">
+              <li style="padding:10px 0;border-bottom:1px solid var(--line)"><span class="label">01</span> <span lang="en">Wake word, command recognition and motion entirely on the ESP32-S3</span><span lang="es">Palabra de activación, reconocimiento y movimiento completamente en la ESP32-S3</span></li>
+              <li style="padding:10px 0;border-bottom:1px solid var(--line)"><span class="label">02</span> <span lang="en">Smooth servo trajectories to avoid torque spikes on the PLA structure</span><span lang="es">Trayectorias suaves para evitar picos de par sobre la estructura de PLA</span></li>
+              <li style="padding:10px 0;border-bottom:1px solid var(--line)"><span class="label">03</span> <span lang="en">Open-source firmware and a documented design process</span><span lang="es">Firmware abierto y un proceso de diseño documentado</span></li>
+              <li style="padding:10px 0;border-bottom:1px solid var(--line)"><span class="label">04</span> <span lang="en">Explicit latency, energy and acoustic metrics</span><span lang="es">Métricas explícitas de latencia, energía y acústica</span></li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="chapter" id="mechanical">
+          <header class="chapter__head"><p class="label">03 — <span lang="en">Mechanical design</span><span lang="es">Diseño mecánico</span></p>
+            <h2 class="h2"><span lang="en">Nine printed parts, two colours.</span><span lang="es">Nueve piezas impresas, dos colores.</span></h2></header>
+          <div class="prose"><p><span lang="en">The body is organised in three levels: a top shell, an internal electronics plate and a lower chassis that anchors the four servo mounts. Parts are printed in PLA at 0.2 mm layers and 20 % infill and joined with M2 screws; each leg is driven by one MG90S, giving one degree of freedom per limb in the sagittal plane.</span><span lang="es">El cuerpo se organiza en tres niveles: una carcasa superior, una plataforma electrónica interna y un chasis inferior que ancla los cuatro soportes de servo. Las piezas se imprimen en PLA con capa de 0.2 mm y 20 % de relleno y se unen con tornillos M2; cada pata la mueve un MG90S, con un grado de libertad por extremidad en el plano sagital.</span></p></div>
+          <div class="table-wrap"><table class="table">
+            <thead><tr><th><span lang="en">Part</span><span lang="es">Pieza</span></th><th>STL</th><th><span lang="en">Function</span><span lang="es">Función</span></th><th><span lang="en">Colour</span><span lang="es">Color</span></th><th><span lang="en">Triangles</span><span lang="es">Triángulos</span></th></tr></thead>
+            <tbody>
+              <tr><td><span lang="en">Top shell</span><span lang="es">Carcasa superior</span></td><td class="num">BodyTop</td><td><span lang="en">Encloses the board, battery and wiring</span><span lang="es">Encierra la tarjeta, batería y cableado</span></td><td><span lang="en">White</span><span lang="es">Blanco</span></td><td class="num">3,766</td></tr>
+              <tr><td><span lang="en">Lower chassis</span><span lang="es">Chasis inferior</span></td><td class="num">BodyLower</td><td><span lang="en">Servo mounts and frame</span><span lang="es">Soportes de servo y estructura</span></td><td><span lang="en">Red</span><span lang="es">Rojo</span></td><td class="num">3,932</td></tr>
+              <tr><td><span lang="en">Electronics plate</span><span lang="es">Plataforma electrónica</span></td><td class="num">BodyPlate</td><td><span lang="en">Holds the perfboard and XIAO</span><span lang="es">Sostiene la placa perforada y la XIAO</span></td><td><span lang="en">White</span><span lang="es">Blanco</span></td><td class="num">2,660</td></tr>
+              <tr><td><span lang="en">Ears ×2</span><span lang="es">Orejas ×2</span></td><td class="num">EarL / EarR</td><td><span lang="en">Decorative panels</span><span lang="es">Paneles decorativos</span></td><td><span lang="en">Red</span><span lang="es">Rojo</span></td><td class="num">644 ×2</td></tr>
+              <tr><td><span lang="en">Legs ×4</span><span lang="es">Patas ×4</span></td><td class="num">Limb x4</td><td><span lang="en">One file, printed four times</span><span lang="es">Un archivo, impreso cuatro veces</span></td><td><span lang="en">White</span><span lang="es">Blanco</span></td><td class="num">1,142</td></tr>
+            </tbody>
+          </table></div>
+          <div class="facts">
+            <div><b>93×98×83<small>mm</small></b><span><span lang="en">with legs at neutral (measured from the STLs)</span><span lang="es">con patas en neutral (medido en los STL)</span></span></div>
+            <div><b>45.19<small>mm</small></b><span><span lang="en">front–rear servo axis spacing</span><span lang="es">separación entre ejes de servo</span></span></div>
+            <div><b>0.2<small>mm</small></b><span><span lang="en">layer height · 20 % infill</span><span lang="es">altura de capa · 20 % relleno</span></span></div>
+          </div>
+        </section>
+
+        <section class="chapter" id="model">
+          <header class="chapter__head"><p class="label">04 — <span lang="en">Interactive 3D model</span><span lang="es">Modelo 3D interactivo</span></p>
+            <h2 class="h2"><span lang="en">Speak to it (almost).</span><span lang="es">Háblale (casi).</span></h2></header>
+          <div class="stage" data-viewer="perpetro">
+            <img class="stage__poster" src="/img/posters/perpetro-wide.webp" alt="" loading="lazy" decoding="async">
+            <button class="btn stage__load" type="button" data-viewer-load><span lang="en">Load 3D model · 96 kB</span><span lang="es">Cargar modelo 3D · 96 kB</span></button>
+            <div class="vinfo" data-viewer-info hidden></div>
+            <div class="vtools">
+              <div class="vtools__group" role="group" aria-label="View">
+                <button class="chip" type="button" data-view="iso" aria-pressed="true">Iso</button>
+                <button class="chip" type="button" data-view="front"><span lang="en">Front</span><span lang="es">Frente</span></button>
+                <button class="chip" type="button" data-view="side"><span lang="en">Side</span><span lang="es">Lado</span></button>
+                <button class="chip" type="button" data-view="top"><span lang="en">Top</span><span lang="es">Arriba</span></button>
+              </div>
+              <div class="vtools__group" role="group" aria-label="Display">
+                <button class="chip" type="button" data-mode="studio" aria-pressed="true">Studio</button>
+                <button class="chip" type="button" data-mode="tech"><span lang="en">Technical</span><span lang="es">Técnico</span></button>
+                <button class="chip" type="button" data-mode="wire">Wire</button>
+              </div>
+              <label class="vtools__range label"><span lang="en">Explode</span><span lang="es">Despiece</span><input type="range" min="0" max="1" step="0.01" value="0" data-explode></label>
+              <div class="vtools__group" role="group" aria-label="Options">
+                <button class="chip" type="button" data-toggle="hotspots" aria-pressed="true"><span lang="en">Callouts</span><span lang="es">Notas</span></button>
+              </div>
+            </div>
+          </div>
+          <ul class="cmds" data-cmds>
+            <li><button type="button" data-pose="goodboy"><span class="label">ID 0</span><b>“Good boy”</b><span><span lang="en">Rear legs wag in anti-phase</span><span lang="es">Patas traseras en contrafase</span></span></button></li>
+            <li><button type="button" data-pose="sit"><span class="label">ID 1</span><b>“Sit down”</b><span><span lang="en">Lean, sit, bounce, settle</span><span lang="es">Inclina, sienta, rebota, asienta</span></span></button></li>
+            <li><button type="button" data-pose="lie"><span class="label">ID 2</span><b>“Lie down”</b><span><span lang="en">Fold flat to the floor</span><span lang="es">Se tumba sobre el piso</span></span></button></li>
+            <li><button type="button" data-pose="stretch"><span class="label">ID 3</span><b>“Stretch”</b><span><span lang="en">Front, then rear stretch</span><span lang="es">Estira adelante y luego atrás</span></span></button></li>
+            <li><button type="button" data-pose="walk"><span class="label">ID 4</span><b>“Walk”</b><span><span lang="en">Eight pair-wise gait cycles</span><span lang="es">Ocho ciclos de marcha por pares</span></span></button></li>
+            <li><button type="button" data-pose="dance"><span class="label">ID 5</span><b>“Dance”</b><span><span lang="en">Five moves, about 19 s</span><span lang="es">Cinco movimientos, ~19 s</span></span></button></li>
+          </ul>
+          <p class="note"><span lang="en">Five parts are the original STL meshes in their shared assembly frame. <code>Limb x4.stl</code> holds one leg; the other three are instances of that mesh placed on the servo axes measured in BodyLower (rear axis 45.19 mm behind the front, right side mirrored about the body's mid-plane). The motions replay the keyframes and timings of <code>servo.c</code>; which way a higher angle turns is inferred from the code comments, and body height and pitch come from a simple contact approximation that is not part of the firmware.</span><span lang="es">Cinco piezas son las mallas STL originales en su marco de ensamble común. <code>Limb x4.stl</code> contiene una pata; las otras tres son instancias de esa malla colocadas en los ejes de servo medidos en BodyLower (eje trasero 45.19 mm detrás del delantero, lado derecho reflejado respecto al plano medio). Los movimientos reproducen los cuadros clave y tiempos de <code>servo.c</code>; el sentido de giro de un ángulo mayor se infiere de los comentarios del código, y la altura e inclinación del cuerpo vienen de una aproximación de contacto simple que no forma parte del firmware.</span></p>
+        </section>
+
+        <section class="chapter" id="electronics">
+          <header class="chapter__head"><p class="label">05 — <span lang="en">Electronics &amp; hardware</span><span lang="es">Electrónica y hardware</span></p>
+            <h2 class="h2"><span lang="en">Keep servo current off the logic.</span><span lang="es">La corriente de servos, lejos de la lógica.</span></h2></header>
+          <div class="flow">
+            <div class="flow__node"><span class="label">LiPo</span><b>3.7 V · 1000 mAh</b><span><span lang="en">1S cell</span><span lang="es">celda 1S</span></span></div>
+            <span class="flow__arrow">→</span>
+            <div class="flow__node flow__node--id"><span class="label">SM5308</span><b><span lang="en">Boost + charger</span><span lang="es">Elevador + cargador</span></b><span><span lang="en">5 V shared rail, USB-C charging</span><span lang="es">riel común de 5 V, carga USB-C</span></span></div>
+            <span class="flow__arrow">→</span>
+            <div class="flow__node"><span class="label">5 V</span><b>4 × MG90S</b><span><span lang="en">servo power from the boost rail, not the 3.3 V pin</span><span lang="es">alimentación desde el riel elevador, no del pin de 3.3 V</span></span></div>
+            <span class="flow__arrow">+</span>
+            <div class="flow__node"><span class="label">5 V → LDO 3.3 V</span><b>XIAO ESP32-S3 Sense</b><span><span lang="en">PDM mic, 240 MHz, PSRAM</span><span lang="es">micrófono PDM, 240 MHz, PSRAM</span></span></div>
+          </div>
+          <div class="cols">
+            <div class="table-wrap"><table class="table">
+              <thead><tr><th>Servo</th><th><span lang="en">Position</span><span lang="es">Posición</span></th><th>Pin</th><th>LEDC</th></tr></thead>
+              <tbody>
+                <tr><td>FL</td><td><span lang="en">Front left</span><span lang="es">Delantera izq.</span></td><td class="num">D2 · GPIO 3</td><td class="num">CH0</td></tr>
+                <tr><td>FR</td><td><span lang="en">Front right</span><span lang="es">Delantera der.</span></td><td class="num">D3 · GPIO 4</td><td class="num">CH1</td></tr>
+                <tr><td>BL</td><td><span lang="en">Back left</span><span lang="es">Trasera izq.</span></td><td class="num">D4 · GPIO 5</td><td class="num">CH2</td></tr>
+                <tr><td>BR</td><td><span lang="en">Back right</span><span lang="es">Trasera der.</span></td><td class="num">D5 · GPIO 6</td><td class="num">CH3</td></tr>
+              </tbody>
+            </table></div>
+            <div class="table-wrap"><table class="table">
+              <thead><tr><th><span lang="en">Bill of materials</span><span lang="es">Lista de materiales</span></th><th>MXN</th></tr></thead>
+              <tbody>
+                <tr><td>XIAO ESP32-S3 Sense</td><td class="num">550</td></tr>
+                <tr><td>MG90S × 4</td><td class="num">280</td></tr>
+                <tr><td><span lang="en">PLA (white + red)</span><span lang="es">PLA (blanco + rojo)</span></td><td class="num">200</td></tr>
+                <tr><td>LiPo 3.7 V</td><td class="num">150</td></tr>
+                <tr><td><span lang="en">SM5308 module</span><span lang="es">Módulo SM5308</span></td><td class="num">120</td></tr>
+                <tr><td><span lang="en">Screws, JST, perfboard</span><span lang="es">Tornillos, JST, placa perforada</span></td><td class="num">100</td></tr>
+                <tr><td><b><span lang="en">Total</span><span lang="es">Total</span></b></td><td class="num"><b>≈ 1,400</b></td></tr>
+              </tbody>
+            </table></div>
+          </div>
+          <div class="figs">
+            <figure class="fig fig--light"><img src="/img/perpetro/schematic.webp" alt="EasyEDA schematic: LiPo, SM5308 power bank module, switch, XIAO and four servo connectors" loading="lazy" width="1002" height="597"><figcaption><span lang="en">Schematic (EasyEDA), from the repository README.</span><span lang="es">Esquemático (EasyEDA), del README del repositorio.</span></figcaption></figure>
+            <figure class="fig fig--light"><img src="/img/perpetro/wiring.webp" alt="Pictorial wiring: XIAO, slide switch, charger board, LiPo and four servos" loading="lazy" width="1400" height="798"><figcaption><span lang="en">Pictorial wiring (Circuit.png).</span><span lang="es">Conexionado ilustrado (Circuit.png).</span></figcaption></figure>
+          </div>
+        </section>
+
+        <section class="chapter" id="control">
+          <header class="chapter__head"><p class="label">06 — <span lang="en">Motion control</span><span lang="es">Control de movimiento</span></p>
+            <h2 class="h2"><span lang="en">No step changes. Ever.</span><span lang="es">Nunca un salto brusco.</span></h2></header>
+          <div class="cols">
+            <div class="prose">
+              <p><span lang="en">The servos run on the ESP32-S3's hardware LEDC PWM (50 Hz, 14-bit), so FreeRTOS scheduling jitter never reaches the legs. A logical angle maps to a pulse of <code>500 + θ·2000/180</code> µs, and the front-right and back-left channels are written as 180° − θ.</span><span lang="es">Los servos usan el PWM por hardware LEDC del ESP32-S3 (50 Hz, 14 bits), así que la variación del planificador de FreeRTOS nunca llega a las patas. Un ángulo lógico se convierte en un pulso de <code>500 + θ·2000/180</code> µs, y los canales delantero derecho y trasero izquierdo se escriben como 180° − θ.</span></p>
+              <p><span lang="en">Eased moves are interpolated in 20 steps with a smoothstep curve, and every behaviour first returns the legs to a neutral 90° pose, the hub of the motion state machine. After a routine, PWM is switched off.</span><span lang="es">Los movimientos suavizados se interpolan en 20 pasos con una curva smoothstep, y cada comportamiento regresa primero las patas a la pose neutral de 90°, el centro de la máquina de estados. Al terminar una rutina, el PWM se apaga.</span></p>
+            </div>
+            <figure class="fig" style="margin:0">
+              <svg viewBox="0 0 320 210" role="img" aria-label="Smoothstep versus linear interpolation: position and velocity">
+                <g stroke="var(--line-2)" stroke-width="1"><path d="M30 180H300M30 20V180"/><path d="M30 100H300" stroke-dasharray="2 4"/></g>
+                <path d="M30 180L300 20" fill="none" stroke="var(--fg-3)" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <path data-smooth fill="none" stroke="var(--id)" stroke-width="2.5"/>
+                <path data-smooth-v fill="none" stroke="var(--fg)" stroke-width="1.5"/>
+                <text x="34" y="16" fill="var(--fg-3)" font-family="JetBrains Mono" font-size="9">f(t) = 3t² − 2t³</text>
+                <text x="210" y="196" fill="var(--fg-3)" font-family="JetBrains Mono" font-size="9">t → 1</text>
+                <text x="190" y="48" fill="var(--id)" font-family="JetBrains Mono" font-size="9">position</text>
+                <text x="132" y="62" fill="var(--fg)" font-family="JetBrains Mono" font-size="9">velocity 6t − 6t²</text>
+              </svg>
+              <figcaption><span lang="en">Smoothstep (red) vs linear (dashed): zero velocity at both ends, no torque step at the start or end of a move.</span><span lang="es">Smoothstep (rojo) vs lineal (punteada): velocidad cero en ambos extremos, sin escalón de par al iniciar o terminar.</span></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="chapter" id="software">
+          <header class="chapter__head"><p class="label">07 — <span lang="en">Software &amp; algorithms</span><span lang="es">Software y algoritmos</span></p>
+            <h2 class="h2"><span lang="en">From a word to a wag.</span><span lang="es">De una palabra a un movimiento.</span></h2></header>
+          <div class="flow">
+            <div class="flow__node"><span class="label">16 kHz</span><b><span lang="en">PDM microphone</span><span lang="es">Micrófono PDM</span></b><span><span lang="en">I²S read on core 0</span><span lang="es">lectura I²S en el núcleo 0</span></span></div>
+            <span class="flow__arrow">→</span>
+            <div class="flow__node"><span class="label">AFE</span><b><span lang="en">Noise suppression · VAD</span><span lang="es">Supresión de ruido · VAD</span></b><span>WebRTC NS · VADNet</span></div>
+            <span class="flow__arrow">→</span>
+            <div class="flow__node flow__node--id"><span class="label">WakeNet9</span><b>“Jarvis”</b><span><span lang="en">wake word, then listen</span><span lang="es">palabra de activación, luego escucha</span></span></div>
+            <span class="flow__arrow">→</span>
+            <div class="flow__node flow__node--id"><span class="label">MultiNet5 · 8-bit</span><b><span lang="en">6 English commands</span><span lang="es">6 comandos en inglés</span></b><span><span lang="en">phoneme-coded vocabulary</span><span lang="es">vocabulario codificado en fonemas</span></span></div>
+            <span class="flow__arrow">→</span>
+            <div class="flow__node"><span class="label">xQueue · 5</span><b><span lang="en">Servo task</span><span lang="es">Tarea de servos</span></b><span><span lang="en">plays the routine on LEDC</span><span lang="es">ejecuta la rutina en LEDC</span></span></div>
+          </div>
+          <div class="cols">
+            <div class="prose">
+              <p><span lang="en">The firmware builds on Espressif's ESP-Skainet example for audio capture and recognition. The project-specific part is the motion side: <code>servo.c</code> (LEDC driver, angle mapping, smoothstep easing and the six routines) and the queue that hands each recognised command ID to the servo task.</span><span lang="es">El firmware se basa en el ejemplo ESP-Skainet de Espressif para la captura de audio y el reconocimiento. La parte propia del proyecto es el movimiento: <code>servo.c</code> (driver LEDC, mapeo de ángulos, suavizado smoothstep y las seis rutinas) y la cola que entrega cada comando reconocido a la tarea de servos.</span></p>
+              <p><span lang="en">Speech models live in a 5 MB flash partition; commands are configured with <code>idf.py menuconfig</code>.</span><span lang="es">Los modelos de voz viven en una partición de 5 MB de flash; los comandos se configuran con <code>idf.py menuconfig</code>.</span></p>
+            </div>
+            <div class="table-wrap"><table class="table">
+              <thead><tr><th><span lang="en">Task</span><span lang="es">Tarea</span></th><th><span lang="en">Does</span><span lang="es">Hace</span></th><th>Stack</th><th>Core</th></tr></thead>
+              <tbody>
+                <tr><td class="num">feed</td><td><span lang="en">Mic → AFE</span><span lang="es">Mic → AFE</span></td><td class="num">8 KB</td><td class="num">0</td></tr>
+                <tr><td class="num">detect</td><td>WakeNet / MultiNet</td><td class="num">8 KB</td><td class="num">1</td></tr>
+                <tr><td class="num">servo</td><td><span lang="en">Queue → routine</span><span lang="es">Cola → rutina</span></td><td class="num">4 KB</td><td class="num">0</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+        </section>
+
+        <section class="chapter" id="results">
+          <header class="chapter__head"><p class="label">08 — <span lang="en">Experimental results</span><span lang="es">Resultados experimentales</span></p>
+            <h2 class="h2"><span lang="en">Under a quarter of a second.</span><span lang="es">Menos de un cuarto de segundo.</span></h2></header>
+          <div class="cols">
+            <div>
+              <div class="table-wrap"><table class="table">
+                <thead><tr><th><span lang="en">Stage</span><span lang="es">Etapa</span></th><th>min</th><th><span lang="en">mean</span><span lang="es">media</span></th><th>max</th></tr></thead>
+                <tbody>
+                  <tr><td><span lang="en">PDM + DSP</span><span lang="es">PDM + DSP</span></td><td class="num">18</td><td class="num">22</td><td class="num">30</td></tr>
+                  <tr><td><span lang="en">Skainet inference</span><span lang="es">Inferencia Skainet</span></td><td class="num">140</td><td class="num">160</td><td class="num">190</td></tr>
+                  <tr><td><span lang="en">State machine</span><span lang="es">Máquina de estados</span></td><td class="num">2</td><td class="num">3</td><td class="num">5</td></tr>
+                  <tr><td><span lang="en">First PWM update</span><span lang="es">Primera actualización PWM</span></td><td class="num">1</td><td class="num">1</td><td class="num">2</td></tr>
+                  <tr><td><b><span lang="en">Total (ms)</span><span lang="es">Total (ms)</span></b></td><td class="num"><b>220</b></td><td class="num"><b>248</b></td><td class="num"><b>280</b></td></tr>
+                </tbody>
+              </table></div>
+              <p class="viewer-help"><span lang="en">End of utterance to first PWM edge, 20 trials per command.</span><span lang="es">Del fin de la frase al primer flanco de PWM, 20 ensayos por comando.</span></p>
+            </div>
+            <div>
+              <p class="label"><span lang="en">True-positive rate by distance</span><span lang="es">Tasa de verdaderos positivos por distancia</span></p>
+              <div class="bars" data-bars>
+                <div class="bars__row"><span class="label">0.5 m</span><div class="bars__pair"><div class="bar"><i style="--v:94.2%"></i><span>94.2 %</span></div><div class="bar"><i style="--v:86.7%;--c:var(--fg-3)"></i><span>86.7 %</span></div></div></div>
+                <div class="bars__row"><span class="label">1.0 m</span><div class="bars__pair"><div class="bar"><i style="--v:91.5%"></i><span>91.5 %</span></div><div class="bar"><i style="--v:79.3%;--c:var(--fg-3)"></i><span>79.3 %</span></div></div></div>
+                <div class="bars__row"><span class="label">2.0 m</span><div class="bars__pair"><div class="bar"><i style="--v:83%"></i><span>83.0 %</span></div><div class="bar"><i style="--v:61.4%;--c:var(--fg-3)"></i><span>61.4 %</span></div></div></div>
+                <div class="bars__legend label"><span><i style="--c:var(--id)"></i>40 dB SPL</span><span><i style="--c:var(--fg-3)"></i>70 dB SPL</span></div>
+              </div>
+            </div>
+          </div>
+          <p class="prose"><span lang="en">Also reported: smooth motion in all six behaviours, no servo stalls or mechanical interference in sessions over 30 minutes, and no brown-out resets during the Dance routine, the most demanding one.</span><span lang="es">También se reporta: movimiento suave en los seis comportamientos, sin bloqueos de servo ni interferencias mecánicas en sesiones de más de 30 minutos, y ningún reinicio por caída de tensión durante la rutina Dance, la más exigente.</span></p>
+          <p class="note"><span lang="en">Figures as reported in the project's technical report (tables IX and X, untreated room). The raw measurements are not in the repository.</span><span lang="es">Cifras tal como aparecen en el reporte técnico del proyecto (tablas IX y X, sala sin tratamiento acústico). Las mediciones en bruto no están en el repositorio.</span></p>
+        </section>
+
+        <section class="chapter" id="challenges">
+          <header class="chapter__head"><p class="label">09 — <span lang="en">Technical challenges</span><span lang="es">Retos técnicos</span></p>
+            <h2 class="h2"><span lang="en">Limits, stated plainly.</span><span lang="es">Límites, dichos con claridad.</span></h2></header>
+          <ol class="pillars" style="margin-top:0">
+            <li><span class="label">01</span><h3 class="h3"><span lang="en">One DOF per leg</span><span lang="es">Un GDL por pata</span></h3><p><span lang="en">Gaits are pre-programmed and quasi-static; dynamic gaits would need two joints per leg (8 servos) and inverse kinematics.</span><span lang="es">Las marchas son preprogramadas y cuasi-estáticas; marchas dinámicas requerirían dos articulaciones por pata (8 servos) y cinemática inversa.</span></p></li>
+            <li><span class="label">02</span><h3 class="h3"><span lang="en">Open loop</span><span lang="es">Lazo abierto</span></h3><p><span lang="en">No IMU or joint encoders, so no disturbance rejection. Next steps documented: an IMU, magnetic encoders and PD control.</span><span lang="es">Sin IMU ni encoders en las articulaciones, así que no hay rechazo de perturbaciones. Siguientes pasos documentados: IMU, encoders magnéticos y control PD.</span></p></li>
+            <li><span class="label">03</span><h3 class="h3"><span lang="en">One microphone</span><span lang="es">Un micrófono</span></h3><p><span lang="en">Recognition drops at 2 m in noise. A two-microphone PDM array with beamforming is the documented fix; the vocabulary is fixed at build time.</span><span lang="es">El reconocimiento baja a 2 m con ruido. La solución documentada es un arreglo de dos micrófonos PDM con beamforming; el vocabulario se fija al compilar.</span></p></li>
+          </ol>
+        </section>
+
+        <section class="chapter" id="links">
+          <header class="chapter__head"><p class="label">10 — <span lang="en">Repository &amp; documentation</span><span lang="es">Repositorio y documentación</span></p>
+            <h2 class="h2"><span lang="en">Read the source.</span><span lang="es">Lee la fuente.</span></h2></header>
+          <ul class="docs">
+            <li><a href="https://github.com/gttealainctorw/Perpetro-Xiao" target="_blank" rel="noopener"><span class="docs__type label">Repo · GitHub</span><span class="docs__title">Perpetro-Xiao</span><span class="docs__meta label">MIT</span><span class="docs__go" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://github.com/gttealainctorw/Perpetro-Xiao/blob/main/DOCUMENTATION/TechnicalReportPerPetroXIAO.pdf" target="_blank" rel="noopener"><span class="docs__type label">Report · PDF</span><span class="docs__title"><span lang="en">Technical report (9 pages, Spanish)</span><span lang="es">Reporte técnico (9 páginas)</span></span><span class="docs__meta label">UNAM FI · 2026</span><span class="docs__go" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://github.com/gttealainctorw/Perpetro-Xiao/blob/main/DOCUMENTATION/Requirements_List_Perpetro.xlsx.pdf" target="_blank" rel="noopener"><span class="docs__type label">BOM · PDF</span><span class="docs__title"><span lang="en">Components, pinout, parts and screw list</span><span lang="es">Componentes, pines, piezas y tornillería</span></span><span class="docs__meta label">5 sheets</span><span class="docs__go" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://github.com/gttealainctorw/Perpetro-Xiao/blob/main/en_speech_commands_recognition_F/main/servo.c" target="_blank" rel="noopener"><span class="docs__type label">Firmware · C</span><span class="docs__title">servo.c · main.c</span><span class="docs__meta label">ESP-IDF 5.3.1</span><span class="docs__go" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://github.com/gttealainctorw/Perpetro-Xiao/tree/main/3D" target="_blank" rel="noopener"><span class="docs__type label">CAD · STL</span><span class="docs__title"><span lang="en">Printable parts</span><span lang="es">Piezas imprimibles</span></span><span class="docs__meta label">6 files</span><span class="docs__go" aria-hidden="true">↗</span></a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <a class="next wrap" href="../balance/" data-transition style="--next-id:var(--amber)">
+      <p class="label"><span lang="en">Next robot</span><span lang="es">Siguiente robot</span> — R—01</p>
+      <span class="display next__title">Self-Balancing Robot <span class="next__arrow">→</span></span>
+    </a>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__row">
+      <span>© <span data-year>2026</span> Alain</span>
+      <span class="footer__links"><a href="../../" data-transition>Lab</a><a href="../../typography/"><span lang="en">Type specimen</span><span lang="es">Espécimen tipográfico</span></a></span>
+    </div>
+  </footer>
+  <div class="curtain" aria-hidden="true"></div>
+  <script type="module" src="/src/js/project.js"></script>
+</body>
+</html>

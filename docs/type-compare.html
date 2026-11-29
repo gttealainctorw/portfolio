@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Type comparison</title>
+<style>
+  @font-face { font-family: 'Funnel Display'; src: url('/node_modules/@fontsource-variable/funnel-display/files/funnel-display-latin-wght-normal.woff2') format('woff2'); font-weight: 300 800; }
+  @font-face { font-family: 'Funnel Sans'; src: url('/node_modules/@fontsource-variable/funnel-sans/files/funnel-sans-latin-wght-normal.woff2') format('woff2'); font-weight: 300 800; }
+  @font-face { font-family: 'Inter Tight'; src: url('/node_modules/@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; }
+  @font-face { font-family: 'Hanken Grotesk'; src: url('/node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; }
+  @font-face { font-family: 'JetBrains Mono'; src: url('/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2'); font-weight: 100 800; }
+  @font-face { font-family: 'Geist Mono'; src: url('/node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; }
+  @font-face { font-family: 'IBM Plex Mono'; src: url('/node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2') format('woff2'); font-weight: 400; }
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0a0a0b; color: #f2f2f0; font-family: system-ui; padding: 32px; }
+  .row { display: grid; grid-template-columns: 180px 1fr; gap: 24px; align-items: baseline; border-top: 1px solid #222; padding: 18px 0; }
+  .lbl { font: 12px/1.4 'JetBrains Mono', monospace; color: #8c8c88; text-transform: uppercase; letter-spacing: .1em; }
+  .d { font-size: 76px; font-weight: 800; letter-spacing: -0.035em; line-height: .95; }
+  .d span { color: #8c8c88; }
+  .up { font-size: 44px; font-weight: 800; letter-spacing: -0.01em; text-transform: uppercase; margin-top: 10px; }
+  .up em { font-style: normal; background: #e5173f; padding: 0 .12em; }
+  .m { font-size: 15px; text-transform: uppercase; letter-spacing: .16em; }
+  .m2 { font-size: 15px; margin-top: 6px; color: #8c8c88; }
+</style>
+</head>
+<body>
+  <div class="row"><div class="lbl">Funnel Display 800</div><div style="font-family:'Funnel Display'"><div class="d">¿por qué? Raga 2048 <span>equilibrio</span></div><div class="up">Cargue <em>rápido.</em> Engineering</div></div></div>
+  <div class="row"><div class="lbl">Inter Tight 800</div><div style="font-family:'Inter Tight'"><div class="d">¿por qué? Raga 2048 <span>equilibrio</span></div><div class="up">Cargue <em>rápido.</em> Engineering</div></div></div>
+  <div class="row"><div class="lbl">Hanken Grotesk 800</div><div style="font-family:'Hanken Grotesk'"><div class="d">¿por qué? Raga 2048 <span>equilibrio</span></div><div class="up">Cargue <em>rápido.</em> Engineering</div></div></div>
+  <div class="row"><div class="lbl">Funnel Sans 800</div><div style="font-family:'Funnel Sans'"><div class="d">¿por qué? Raga 2048 <span>equilibrio</span></div><div class="up">Cargue <em>rápido.</em> Engineering</div></div></div>
+  <div class="row"><div class="lbl">JetBrains Mono</div><div style="font-family:'JetBrains Mono'"><div class="m">Webs · Apps · Software · IA — 01 02 03 04</div><div class="m2">@_atlas.web  kp=45 · alpha 0.99 · 200 Hz</div></div></div>
+  <div class="row"><div class="lbl">Geist Mono</div><div style="font-family:'Geist Mono'"><div class="m">Webs · Apps · Software · IA — 01 02 03 04</div><div class="m2">@_atlas.web  kp=45 · alpha 0.99 · 200 Hz</div></div></div>
+  <div class="row"><div class="lbl">IBM Plex Mono</div><div style="font-family:'IBM Plex Mono'"><div class="m">Webs · Apps · Software · IA — 01 02 03 04</div><div class="m2">@_atlas.web  kp=45 · alpha 0.99 · 200 Hz</div></div></div>
+</body>
+</html>

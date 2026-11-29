@@ -1,0 +1,10 @@
+node_modules/
+dist/
+build/
+.DS_Store
+
+# Private working notes: kept on this machine, not published
+research/
+docs/SOURCE-NOTES.md
+.claude/
+__pycache__/
