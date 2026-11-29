@@ -37,6 +37,13 @@
   .hero__index { gap: 26px; }
 }
 .no-webgl .hero__canvas { display: none; }
+/* short, wide windows (laptops with toolbars, side panes): keep room for the hands under the buttons */
+@media (max-height: 760px) and (min-aspect-ratio: 1/1) {
+  .hero { min-height: max(100svh, 600px); padding-top: 84px; }
+  .hero__copy { gap: 14px; }
+  .hero__title { font-size: clamp(2rem, 0.9rem + 2.6vw, 3.4rem); }
+  .hero__sub { display: none; }
+}
 .has-hero .hero__fallback { opacity: 0; }
 .hero__fallback { transition: opacity 1s; }
 

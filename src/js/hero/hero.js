@@ -73,7 +73,13 @@ const HALFTONE_FS = /* glsl */`
   }
 `;
 
-export function createHero(canvas, { reducedMotion = false, onReady } = {}) {
+/**
+ * @param {HTMLCanvasElement} canvas
+ * @param {{reducedMotion?: boolean, onReady?: Function, layout?: () => ({focus: number, room: number})}} opts
+ *   layout: where the fingertips should meet (fraction of the canvas height from the top) and how much
+ *   vertical room the page copy leaves for the hands (fraction of the height).
+ */
+export function createHero(canvas, { reducedMotion = false, onReady, layout } = {}) {
   const isTouch = matchMedia('(pointer: coarse)').matches;
   const lowPower = isTouch || (navigator.hardwareConcurrency || 8) <= 4;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: 'high-performance' });
@@ -140,7 +146,7 @@ export function createHero(canvas, { reducedMotion = false, onReady } = {}) {
   gScene.add(gimbal.group);
 
   // ---------------- layout ----------------
-  const state = { w: 1, h: 1, dpr: 1, portrait: false, gap: 0.36, focus: new THREE.Vector3() };
+  const state = { w: 1, h: 1, dpr: 1, portrait: false, gap: 0.36, focus: new THREE.Vector3(), layout: null };
   const tmp = new THREE.Vector3();
 
   function placeHands(t = 0) {
@@ -150,9 +156,15 @@ export function createHero(canvas, { reducedMotion = false, onReady } = {}) {
     const portrait = camera.aspect < 0.9;
     state.portrait = portrait;
     // focus point: where the fingertips meet (a little below centre, under the headline)
-    const fy = portrait ? -visH * 0.29 : -visH * 0.24;
+    let fy = portrait ? -visH * 0.29 : -visH * 0.24;
+    let scale = portrait ? visW * 0.2 : Math.min(visW * 0.15, visH * 0.27);
+    // fit the hands into the free band between the buttons and the bottom index
+    const L = state.layout;
+    if (L && L.room > 0.05) {
+      fy = visH * (0.5 - L.focus);
+      scale = Math.min(scale, visH * L.room * (portrait ? 0.8 : 0.95));
+    }
     state.focus.set(0, fy, 0);
-    const scale = portrait ? visW * 0.2 : Math.min(visW * 0.15, visH * 0.27);
     const gap = scale * (state.gap + 0.03 * Math.sin(t * 0.55));
     // portrait: the robot hand rises from the lower left, the human hand descends from the upper right
     const zRobot = (portrait ? 0.42 : -0.05) + 0.05 * Math.sin(t * 0.4);
@@ -182,6 +194,7 @@ export function createHero(canvas, { reducedMotion = false, onReady } = {}) {
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    state.layout = layout ? layout() : null;
     // dot pitch in CSS px: denser on large screens, coarser on phones
     const cssCell = w < 600 ? 6.5 : w < 1100 ? 7.5 : 8.5;
     const cell = cssCell * dpr;

@@ -11,8 +11,18 @@ const heroCanvas = document.querySelector('[data-hero-canvas]');
 if (heroEl && heroCanvas && hasGL) {
   // separate chunk: text paints first, the hands assemble right after
   import('./hero/hero.js').then(({ createHero }) => {
-    const hero = createHero(heroCanvas, { reducedMotion });
+    // fingertips meet in the free band between the buttons and the quick index
+    const layout = () => {
+      const h = heroEl.getBoundingClientRect();
+      const top = heroEl.querySelector('.hero__cta').getBoundingClientRect().bottom - h.top;
+      const bottom = heroEl.querySelector('.hero__index').getBoundingClientRect().top - h.top;
+      if (!(h.height > 0) || bottom <= top) return null;
+      // slightly below the middle of the band: the human hand's knuckles rise above its fingertip
+      return { focus: (top + (bottom - top) * 0.58) / h.height, room: (bottom - top) / h.height };
+    };
+    const hero = createHero(heroCanvas, { reducedMotion, layout });
     hero.start();
+    document.fonts?.ready.then(() => hero.resize());
     document.documentElement.classList.add('has-hero');
     let inView = true;
     new IntersectionObserver(([e]) => {
