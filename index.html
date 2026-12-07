@@ -4,10 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Alain — Engineering Lab</title>
-  <meta name="description" content="Alain, telecommunications engineering student. Robots, embedded systems and control software, explorable in 3D: a self-balancing robot and the PerPetro XIAO voice-controlled quadruped.">
+  <meta name="description" content="Alain, telecommunications engineering student. Robots, embedded systems and control software, explorable in 3D: a self-balancing robot, the PerPetro XIAO voice-controlled quadruped, and a ternary neural network that reads handwritten digits on an ESP32-S3 and on an FPGA.">
   <meta name="theme-color" content="#08090a">
   <meta property="og:title" content="Alain — Engineering Lab">
-  <meta property="og:description" content="Robots, embedded systems and control software you can explore in 3D.">
+  <meta property="og:description" content="Robots you can inspect in 3D, embedded systems, control software, and a neural network that reads handwritten digits on an FPGA.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gttealainctorw.github.io/portfolio/">
+  <meta property="og:image" content="https://gttealainctorw.github.io/portfolio/img/posters/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="alain.lab: I build machines that keep their balance. The self-balancing robot, PerPetro XIAO and the ternary digit recognizer on an FPGA.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/fonts/funnel-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/funnel-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -177,6 +184,23 @@
             <h2 class="sec__title" id="work-title" data-split><span lang="en">More work</span><span lang="es">Más proyectos</span></h2>
             <p class="sec__lede"><span lang="en">Tools, firmware and experiments. Each links to its repository.</span><span lang="es">Herramientas, firmware y experimentos. Cada uno enlaza a su repositorio.</span></p>
           </header>
+          <article class="feature" data-reveal>
+            <a class="feature__media" href="https://gttealainctorw.github.io/ternary-digit-recognizer/" target="_blank" rel="noopener" data-cursor="Demo ↗">
+              <img src="/img/work/ternary-digits.webp" alt="A handwritten digit on a 14 × 14 grid feeding the glowing neurons of a ternary neural network" loading="lazy" decoding="async" width="590" height="630">
+            </a>
+            <div class="feature__body">
+              <p class="feature__kicker"><span lang="en">Featured</span><span lang="es">Destacado</span> · NumPy · C · ESP32-S3 · VHDL</p>
+              <h3 class="feature__title">Ternary Digit Recognizer</h3>
+              <p class="feature__desc"><span lang="en">Handwritten digit recognition with integer arithmetic, from the camera frame to the digit. A ternary network trained by hand in NumPy (no ML libraries) runs bit-exact in Python, in C on a XIAO ESP32S3 Sense, and in VHDL on a Cyclone IV FPGA fed directly by the camera, which does all the preprocessing, including union-find blob labeling in hardware.</span><span lang="es">Reconocimiento de dígitos escritos a mano con aritmética entera, del cuadro de la cámara al dígito. Una red ternaria entrenada a mano con NumPy (sin bibliotecas de ML) da el mismo resultado bit a bit en Python, en C sobre un XIAO ESP32S3 Sense y en VHDL sobre una FPGA Cyclone IV conectada directo a la cámara, que hace todo el preprocesado, incluido el etiquetado de manchas con union-find en hardware.</span></p>
+              <dl class="feature__facts">
+                <div><dt>MNIST</dt><dd>98.43<small>%</small></dd></div>
+                <div><dt><span lang="en">Model</span><span lang="es">Modelo</span></dt><dd>17<small>KB</small></dd></div>
+                <div><dt>FPGA</dt><dd>11.5<small>fps</small></dd></div>
+              </dl>
+              <p class="feature__note"><span lang="en">Paper, live browser demo, ModelSim testbenches and board tests that compare every answer with Python.</span><span lang="es">Artículo, demo en el navegador, bancos de prueba en ModelSim y pruebas en la placa que comparan cada respuesta con Python.</span></p>
+              <a class="link-cta" href="https://gttealainctorw.github.io/ternary-digit-recognizer/" target="_blank" rel="noopener" data-cursor-hover><span lang="en">Open the live demo</span><span lang="es">Abrir la demo</span><i aria-hidden="true">↗</i></a>
+            </div>
+          </article>
           <ol class="index" data-index>
             <li><a class="index__row" href="https://github.com/gttealainctorw/FlashNode" target="_blank" rel="noopener" data-cursor-hover>
               <span class="index__n num">01</span><span class="index__name">FlashNode</span><span class="index__tags">Python · PySide6 · esptool</span><span class="index__year num">2026</span>
@@ -215,6 +239,9 @@
             <p class="sec__lede"><span lang="en">Reports, models and documentation, each linked to the repository it comes from.</span><span lang="es">Reportes, modelos y documentación, cada uno enlazado al repositorio del que proviene.</span></p>
           </header>
           <ul class="docs">
+            <li><a href="https://github.com/gttealainctorw/ternary-digit-recognizer/blob/main/paper/paper.pdf" target="_blank" rel="noopener" data-cursor-hover><span class="docs__kind">Paper · PDF</span><span class="docs__title"><span lang="en">Handwritten digit recognition with a ternary network and integer arithmetic on an ESP32-S3</span><span lang="es">Reconocimiento de dígitos con una red ternaria y aritmética entera en un ESP32-S3</span></span><span class="docs__go" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://github.com/gttealainctorw/ternary-digit-recognizer/blob/main/docs/FPGA.md" target="_blank" rel="noopener" data-cursor-hover><span class="docs__kind">Design · MD</span><span class="docs__title"><span lang="en">The recognizer on an FPGA: VHDL design, frame protocol and bit-exact verification</span><span lang="es">El reconocedor en una FPGA: diseño en VHDL, protocolo de tramas y verificación bit a bit</span></span><span class="docs__go" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://github.com/gttealainctorw/ternary-digit-recognizer/blob/main/docs/ALGORITHM.md" target="_blank" rel="noopener" data-cursor-hover><span class="docs__kind">Research · MD</span><span class="docs__title"><span lang="en">The algorithm: mathematics, design decisions and measurements</span><span lang="es">El algoritmo: matemáticas, decisiones de diseño y mediciones</span></span><span class="docs__go" aria-hidden="true">↗</span></a></li>
             <li><a href="https://github.com/gttealainctorw/Perpetro-Xiao/blob/main/DOCUMENTATION/TechnicalReportPerPetroXIAO.pdf" target="_blank" rel="noopener" data-cursor-hover><span class="docs__kind">Report · PDF</span><span class="docs__title"><span lang="en">PerPetro XIAO — technical report</span><span lang="es">PerPetro XIAO — reporte técnico</span></span><span class="docs__go" aria-hidden="true">↗</span></a></li>
             <li><a href="https://github.com/gttealainctorw/self-balancing-robot-pid/tree/main/matlab" target="_blank" rel="noopener" data-cursor-hover><span class="docs__kind">Model · MATLAB</span><span class="docs__title"><span lang="en">Wheel-pendulum dynamics, stability maps, LQR</span><span lang="es">Dinámica del péndulo, mapas de estabilidad, LQR</span></span><span class="docs__go" aria-hidden="true">↗</span></a></li>
             <li><a href="https://github.com/gttealainctorw/Perpetro-Xiao/blob/main/DOCUMENTATION/Requirements_List_Perpetro.xlsx.pdf" target="_blank" rel="noopener" data-cursor-hover><span class="docs__kind">BOM · PDF</span><span class="docs__title"><span lang="en">PerPetro XIAO — parts, pinout, screws</span><span lang="es">PerPetro XIAO — piezas, pines, tornillería</span></span><span class="docs__go" aria-hidden="true">↗</span></a></li>
@@ -233,8 +260,8 @@
           </div>
           <div class="marquee" aria-label="Tools">
             <div class="marquee__track">
-              <span>C / C++</span><span>Python</span><span>MATLAB</span><span>ESP-IDF</span><span>FreeRTOS</span><span>Arduino</span><span>Three.js</span><span>JavaScript</span><span>Raspberry Pi</span><span>LaTeX</span><span>Linux</span><span>Git</span>
-              <span aria-hidden="true">C / C++</span><span aria-hidden="true">Python</span><span aria-hidden="true">MATLAB</span><span aria-hidden="true">ESP-IDF</span><span aria-hidden="true">FreeRTOS</span><span aria-hidden="true">Arduino</span><span aria-hidden="true">Three.js</span><span aria-hidden="true">JavaScript</span><span aria-hidden="true">Raspberry Pi</span><span aria-hidden="true">LaTeX</span><span aria-hidden="true">Linux</span><span aria-hidden="true">Git</span>
+              <span>C / C++</span><span>Python</span><span>MATLAB</span><span>ESP-IDF</span><span>FreeRTOS</span><span>Arduino</span><span>VHDL</span><span>Quartus</span><span>Three.js</span><span>JavaScript</span><span>Raspberry Pi</span><span>LaTeX</span><span>Linux</span><span>Git</span>
+              <span aria-hidden="true">C / C++</span><span aria-hidden="true">Python</span><span aria-hidden="true">MATLAB</span><span aria-hidden="true">ESP-IDF</span><span aria-hidden="true">FreeRTOS</span><span aria-hidden="true">Arduino</span><span aria-hidden="true">VHDL</span><span aria-hidden="true">Quartus</span><span aria-hidden="true">Three.js</span><span aria-hidden="true">JavaScript</span><span aria-hidden="true">Raspberry Pi</span><span aria-hidden="true">LaTeX</span><span aria-hidden="true">Linux</span><span aria-hidden="true">Git</span>
             </div>
           </div>
         </div>

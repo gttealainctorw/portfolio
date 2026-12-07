@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Social preview capture (dev only)</title>
+<link rel="stylesheet" href="/src/styles/main.css">
+<style>
+  body { padding: 20px; }
+  canvas { width: 1200px; height: 630px; outline: 1px dashed #333; }
+  #log { font: 12px/1.5 monospace; white-space: pre; color: #aaa; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1200" height="630"></canvas>
+<pre id="log"></pre>
+<script type="module">
+  // Draws the 1200 x 630 social preview (og:image) with the site's fonts and colours and saves it
+  // as public/img/posters/og.png via the dev-only /__capture endpoint (tools/vite-plugin-capture.js).
+  // Run: open /tools/og.html in `npm run dev`. Add ?save=0 to only look at it.
+  const log = (m) => { document.getElementById('log').textContent += m + '\n'; };
+  const C = { bg: '#0a0a0b', surface: '#141416', fg: '#f2f2ef', fg2: '#a6a6a1', fg3: '#6e6e6a', line: 'rgba(255,255,255,0.14)', signal: '#e5173f' };
+  const DISPLAY = "'Funnel Display'", MONO = "'JetBrains Mono'";
+  const TILES = [
+    { src: '/img/posters/balance.webp', label: 'SELF-BALANCING ROBOT', tag: 'R—01' },
+    { src: '/img/posters/perpetro.webp', label: 'PERPETRO XIAO', tag: 'R—02' },
+    { src: '/img/work/ternary-digits.webp', label: 'TERNARY DIGITS · FPGA', tag: 'NEW', fy: 0.12 },
+  ];
+
+  await Promise.all([
+    document.fonts.load(`800 80px ${DISPLAY}`), document.fonts.load(`500 16px ${MONO}`),
+  ]);
+  const imgs = await Promise.all(TILES.map((t) => new Promise((ok, bad) => {
+    const im = new Image(); im.onload = () => ok(im); im.onerror = bad; im.src = t.src;
+  })));
+
+  const c = document.getElementById('c'), g = c.getContext('2d');
+  g.fillStyle = C.bg; g.fillRect(0, 0, 1200, 630);
+
+  // spaced mono text, like .label
+  function mono(text, x, y, size, color, track = 0.14, align = 'left') {
+    g.font = `500 ${size}px ${MONO}`; g.fillStyle = color; g.textBaseline = 'alphabetic';
+    g.letterSpacing = `${track * size}px`; g.textAlign = align; g.fillText(text, x, y);
+    g.letterSpacing = '0px'; g.textAlign = 'left';
+  }
+
+  // logo: alain. LAB
+  g.font = `800 34px ${DISPLAY}`; g.letterSpacing = '-1.3px'; g.fillStyle = C.fg; g.textBaseline = 'alphabetic';
+  g.fillText('alain', 64, 86);
+  let w = g.measureText('alain').width;
+  g.fillStyle = C.signal; g.fillText('.', 64 + w, 86);
+  w += g.measureText('.').width; g.letterSpacing = '0px';
+  mono('LAB', 64 + w + 12, 86, 14, C.fg3);
+  mono('ALAIN — TELECOMMUNICATIONS ENGINEERING', 1136, 86, 13, C.fg3, 0.14, 'right');
+
+  // headline, as in the hero
+  g.font = `800 76px ${DISPLAY}`; g.letterSpacing = '-2.6px';
+  g.fillStyle = C.fg; g.fillText('I build machines', 60, 178);
+  g.fillStyle = C.fg3; g.fillText('that keep their balance.', 60, 248);
+  g.letterSpacing = '0px';
+  mono('ROBOTS · EMBEDDED · CONTROL · FPGA · NEURAL NETWORKS', 64, 300, 15, C.fg2, 0.12);
+
+  // three project tiles
+  const x0 = 64, y0 = 336, gap = 20, tw = (1200 - 2 * x0 - 2 * gap) / 3, th = 196;
+  function rounded(x, y, w, h, r) {
+    g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+    g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+  }
+  TILES.forEach((t, i) => {
+    const x = x0 + i * (tw + gap), im = imgs[i];
+    g.save(); rounded(x, y0, tw, th, 14); g.fillStyle = C.surface; g.fill(); g.clip();
+    const s = Math.max(tw / im.width, th / im.height);           // cover
+    g.drawImage(im, x + (tw - im.width * s) / 2, y0 + (th - im.height * s) * (t.fy ?? 0.5), im.width * s, im.height * s);
+    g.restore();
+    g.save(); rounded(x + .5, y0 + .5, tw - 1, th - 1, 14); g.strokeStyle = C.line; g.lineWidth = 1; g.stroke(); g.restore();
+    mono(t.tag, x, y0 + th + 30, 13, i === 2 ? C.signal : C.fg3);
+    mono(t.label, x + 62, y0 + th + 30, 13, C.fg2);
+  });
+
+  log('drawn');
+  if (new URLSearchParams(location.search).get('save') !== '0') {
+    const blob = await new Promise((ok) => c.toBlob(ok, 'image/png'));
+    const r = await fetch('/__capture?name=og.png', { method: 'POST', body: blob });
+    log(`og.png: ${blob.size} bytes, ${await r.text()}`);
+  }
+</script>
+</body>
+</html>
