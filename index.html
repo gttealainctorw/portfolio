@@ -198,6 +198,16 @@
           <h2 class="h2" id="work-title"><span lang="en">Tools, firmware<br><span class="dim">and experiments.</span></span><span lang="es">Herramientas, firmware<br><span class="dim">y experimentos.</span></span></h2>
         </header>
         <ul class="works">
+          <li class="work-card work-card--img work-card--feature" data-reveal>
+            <a href="https://gttealainctorw.github.io/ternary-digit-recognizer/" target="_blank" rel="noopener">
+              <img src="/img/work/ternary-digits.webp" alt="A handwritten digit on a 14 × 14 grid feeding the glowing neurons of a ternary neural network" loading="lazy" decoding="async" width="590" height="630">
+              <div class="work-card__top"><span class="label">NumPy · C · ESP32-S3 · VHDL</span><span class="work-card__arrow" aria-hidden="true">↗</span></div>
+              <h3 class="h3">Ternary Digit Recognizer</h3>
+              <p><span lang="en">Handwritten digit recognition with integer arithmetic, from the camera frame to the digit. A ternary network trained by hand in NumPy (no ML libraries) runs bit-exact in Python, in C on a XIAO ESP32S3 Sense, and in VHDL on a Cyclone IV FPGA fed directly by the camera, which does all the preprocessing, including union-find blob labeling in hardware.</span><span lang="es">Reconocimiento de dígitos escritos a mano con aritmética entera, del cuadro de la cámara al dígito. Una red ternaria entrenada a mano con NumPy (sin bibliotecas de ML) da el mismo resultado bit a bit en Python, en C sobre un XIAO ESP32S3 Sense y en VHDL sobre una FPGA Cyclone IV conectada directo a la cámara, que hace todo el preprocesado, incluido el etiquetado de manchas con union-find en hardware.</span></p>
+              <p><span lang="en">Paper, live browser demo, ModelSim testbenches and board tests that compare every answer with Python.</span><span lang="es">Artículo, demo en el navegador, bancos de prueba en ModelSim y pruebas en la placa que comparan cada respuesta con Python.</span></p>
+              <dl class="work-card__facts"><div><dt class="label">MNIST</dt><dd class="num">98.43 %</dd></div><div><dt class="label">Model</dt><dd class="num">17 KB</dd></div><div><dt class="label">FPGA</dt><dd class="num">11.5 fps</dd></div></dl>
+            </a>
+          </li>
           <li class="work-card" data-reveal>
             <a href="https://github.com/gttealainctorw/FlashNode" target="_blank" rel="noopener">
               <div class="work-card__top"><span class="label">Python · PySide6 · esptool</span><span class="work-card__arrow" aria-hidden="true">↗</span></div>
@@ -255,6 +265,18 @@
           <p class="lead"><span lang="en">Reports, models and project documentation, each linked to the repository it comes from.</span><span lang="es">Reportes, modelos y documentación de proyecto, cada uno enlazado al repositorio del que proviene.</span></p>
         </header>
         <ul class="docs" data-docs>
+          <li><a href="https://github.com/gttealainctorw/ternary-digit-recognizer/blob/main/paper/paper.pdf" target="_blank" rel="noopener">
+            <span class="docs__type label">Paper · PDF</span>
+            <span class="docs__title"><span lang="en">Handwritten digit recognition with a ternary network and integer arithmetic on an ESP32-S3</span><span lang="es">Reconocimiento de dígitos con una red ternaria y aritmética entera en un ESP32-S3</span></span>
+            <span class="docs__meta label">Ternary Digit Recognizer</span><span class="docs__go" aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/gttealainctorw/ternary-digit-recognizer/blob/main/docs/FPGA.md" target="_blank" rel="noopener">
+            <span class="docs__type label">Design · MD</span>
+            <span class="docs__title"><span lang="en">The recognizer on an FPGA: VHDL design, frame protocol and bit-exact verification</span><span lang="es">El reconocedor en una FPGA: diseño en VHDL, protocolo de tramas y verificación bit a bit</span></span>
+            <span class="docs__meta label">Ternary Digit Recognizer</span><span class="docs__go" aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/gttealainctorw/ternary-digit-recognizer/blob/main/docs/ALGORITHM.md" target="_blank" rel="noopener">
+            <span class="docs__type label">Research · MD</span>
+            <span class="docs__title"><span lang="en">The algorithm: mathematics, design decisions and measurements</span><span lang="es">El algoritmo: matemáticas, decisiones de diseño y mediciones</span></span>
+            <span class="docs__meta label">Ternary Digit Recognizer</span><span class="docs__go" aria-hidden="true">↗</span></a></li>
           <li><a href="https://github.com/gttealainctorw/Perpetro-Xiao/blob/main/DOCUMENTATION/TechnicalReportPerPetroXIAO.pdf" target="_blank" rel="noopener">
             <span class="docs__type label">Report · PDF</span>
             <span class="docs__title"><span lang="en">PerPetro XIAO — Technical report</span><span lang="es">PerPetro XIAO — Reporte técnico</span></span>
@@ -296,7 +318,7 @@
           <ul class="stack">
             <li class="chip">C / C++</li><li class="chip">Python</li><li class="chip">MATLAB</li><li class="chip">JavaScript</li>
             <li class="chip">Arduino</li><li class="chip">ESP-IDF</li><li class="chip">FreeRTOS</li><li class="chip">Three.js</li>
-            <li class="chip">Raspberry Pi</li><li class="chip">LaTeX</li><li class="chip">Git</li><li class="chip">Linux</li>
+            <li class="chip">VHDL</li><li class="chip">Quartus</li><li class="chip">Raspberry Pi</li><li class="chip">LaTeX</li><li class="chip">Git</li><li class="chip">Linux</li>
           </ul>
         </div>
       </div>
