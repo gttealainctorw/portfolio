@@ -41,3 +41,23 @@ See `TYPOGRAPHY.md` for the frame log. Beyond the typeface, the video contribute
   index (Robots · Control · Work · Documents · Contact) and normal scrolling.
 - Decorative 3D with no content behind it: every 3D element is either a real CAD model, the simulation, or the
   hero concept.
+
+## Redesign (December 2026): what high-end 3D sites do, and what was adopted
+
+Sources studied: Awwwards Three.js listings; Utsubo, *8 Best Three.js Websites of 2026*; Codrops, *Surface Sampling
+in Three.js* (MeshSurfaceSampler) and the GSAP free-plugins demos; the pmndrs `postprocessing` and N8AO READMEs.
+
+| Technique seen on studio sites | Adopted here |
+|---|---|
+| One persistent WebGL world; scroll moves the camera through depth, each section is a beat (entrance, hold, exit) | `src/js/world/world.js`: hero → morph → robot 01 → robot 02 → exit, driven by ScrollTrigger progress with inertial camera damping |
+| Particles that disperse and re-form into objects | 44k points (20k on phones) sampled with MeshSurfaceSampler from the hands and from both CAD models; one shader morphs between pairs with a staggered swirl |
+| A single physically lit hero object | Robots rendered with MeshPhysicalMaterial (clearcoat on PLA) in a code-built studio environment (soft boxes, strip lights), plus soft contact shadows |
+| Cinematic post-processing | pmndrs `postprocessing` 6.39.6: mipmap bloom, AgX tone mapping, vignette, film grain, SMAA |
+| Object "appears" with a meaningful effect | A layer-by-layer print reveal: points above the layer, solid CAD below, a glowing band at the layer (PerPetro is printed in PLA, so the reveal mirrors how it was made) |
+| Editorial typography, few UI chrome elements | Huge Funnel Display with weight contrast (500/300), hairlines instead of cards, an index list for projects, mono only for metadata |
+| Line-by-line text reveals | GSAP SplitText (free since 3.13) with masked lines |
+| Preloader, custom cursor, page transitions | Real-progress preloader (models, sampling, shader compile), dot-and-ring cursor for mouse users, vertical-blind page transition |
+| HTML first, 3D deferred | All content is HTML; the 3D world loads after first paint and falls back to a normal page without WebGL |
+
+Rejected: N8AO ambient occlusion (about 121 kB gzip for a small gain once contact shadows were in place); WebGPU/TSL
+(not needed for this scene size; WebGL2 keeps the widest support).

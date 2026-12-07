@@ -2,13 +2,15 @@
 import Lenis from 'lenis';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SplitText } from 'gsap/SplitText';
 import { SITE } from '../site.config.js';
+import { initCursor } from '../ui/cursor.js';
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, SplitText);
 
 // `?motion=1` forces full motion (useful to review animations on a machine set to reduce motion)
 export const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches && !new URLSearchParams(location.search).has('motion');
-export { gsap, ScrollTrigger };
+export { gsap, ScrollTrigger, SplitText };
 
 // ---------------------------------------------------------------- language
 export function initLang() {
@@ -64,10 +66,11 @@ export function initNav() {
 let lenis = null;
 export function initScroll() {
   if (!reducedMotion) {
-    lenis = new Lenis({ duration: 1.05, easing: (t) => 1 - Math.pow(1 - t, 3.2), smoothWheel: true });
+    lenis = new Lenis({ duration: 1.25, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true, wheelMultiplier: 0.9 });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
+    if (import.meta.env.DEV) window.__lenis = lenis;
   }
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="#"]');
@@ -92,17 +95,38 @@ export function initReveals() {
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
   document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
 
-  // headline lines rise from a mask
-  document.querySelectorAll('[data-split] .line').forEach((line) => {
+  // headlines with explicit .line spans (case-study titles): lines rise from a mask on load
+  const lined = [...document.querySelectorAll('[data-split] .line')];
+  lined.forEach((line) => {
     const inner = document.createElement('span');
     inner.innerHTML = line.innerHTML;
     line.textContent = '';
     line.classList.add('split-line');
     line.append(inner);
   });
-  if (!reducedMotion) {
-    gsap.from('[data-split] .split-line > span', { yPercent: 110, duration: 1.25, ease: 'expo.out', stagger: 0.09, delay: 0.25 });
+  if (!reducedMotion && lined.length) {
+    gsap.from('[data-split] .split-line > span', { yPercent: 110, duration: 1.4, ease: 'expo.out', stagger: 0.1, delay: 0.3 });
   }
+  // other headlines: SplitText into masked lines, revealed when they enter the viewport
+  const splits = [];
+  const splitVisible = () => {
+    splits.splice(0).forEach((s) => s.revert());
+    document.querySelectorAll('[data-split]').forEach((el) => {
+      if (el.querySelector('.split-line')) return;
+      const langKids = el.querySelectorAll(':scope > [lang]');
+      const target = langKids.length ? [...langKids].find((k) => k.lang === document.documentElement.lang) : el;
+      if (!target) return;
+      splits.push(SplitText.create(target, {
+        type: 'lines', mask: 'lines', linesClass: 'sl', autoSplit: true,
+        onSplit: (self) => reducedMotion ? null : gsap.from(self.lines, {
+          yPercent: 108, duration: 1.3, ease: 'expo.out', stagger: 0.085,
+          scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+        }),
+      }));
+    });
+  };
+  document.fonts?.ready.then(splitVisible);
+  document.addEventListener('lab:lang', () => { splits.splice(0).forEach((s) => s.revert()); });
 
   // manifesto: words light up as you read
   document.querySelectorAll('[data-words]').forEach((el) => {
@@ -124,11 +148,14 @@ export function initReveals() {
     wrapWords(el);
     const words = [...el.querySelectorAll('.w')];
     if (reducedMotion) { words.forEach((w) => w.classList.add('is-lit')); return; }
+    // inside a sticky scroll beat the words follow the beat's progress, otherwise the element's
+    const beat = el.closest('[data-beat]');
     ScrollTrigger.create({
-      trigger: el, start: 'top 80%', end: 'bottom 45%', scrub: true,
+      trigger: beat || el, start: beat ? 'top top' : 'top 80%', end: beat ? 'bottom bottom' : 'bottom 45%', scrub: true,
       onUpdate: (st) => {
+        const p = beat ? Math.min(1, Math.max(0, (st.progress - 0.08) / 0.55)) : st.progress;
         const visible = words.filter((w) => w.offsetParent !== null);
-        const n = Math.round(st.progress * visible.length);
+        const n = Math.round(p * visible.length);
         visible.forEach((w, i) => w.classList.toggle('is-lit', i < n));
       },
     });
@@ -139,7 +166,7 @@ export function initReveals() {
 export function initTransitions() {
   const curtain = document.querySelector('.curtain');
   if (!curtain) return;
-  curtain.innerHTML = Array.from({ length: 12 }, (_, i) => `<i style="--i:${i}"></i>`).join('');
+  curtain.innerHTML = Array.from({ length: 8 }, (_, i) => `<i style="--i:${i}"></i>`).join('');
   let arrived = false;
   try { arrived = sessionStorage.getItem('lab-wipe') === '1'; sessionStorage.removeItem('lab-wipe'); } catch { /* ignore */ }
   if (arrived && !reducedMotion) {
@@ -154,7 +181,7 @@ export function initTransitions() {
     try { sessionStorage.setItem('lab-wipe', '1'); } catch { /* ignore */ }
     curtain.classList.remove('is-reveal');
     curtain.classList.add('is-cover');
-    setTimeout(() => { location.href = a.href; }, 520);
+    setTimeout(() => { location.href = a.href; }, 640);
   });
   addEventListener('pageshow', (e) => { if (e.persisted) curtain.classList.remove('is-cover'); });
 }
@@ -165,17 +192,18 @@ export function initContact() {
   if (!list) return;
   const add = (href, label, external = true) => {
     const li = document.createElement('li');
-    li.innerHTML = `<a class="btn btn--ghost" href="${href}" ${external ? 'target="_blank" rel="noopener"' : ''}>${label}</a>`;
+    li.innerHTML = `<a class="link-cta" data-cursor-hover href="${href}" ${external ? 'target="_blank" rel="noopener"' : ''}>${label}<i aria-hidden="true">${external ? '↗' : '→'}</i></a>`;
     list.append(li);
   };
   if (SITE.email) add(`mailto:${SITE.email}`, SITE.email, false);
-  if (SITE.linkedin) add(SITE.linkedin, 'LinkedIn ↗');
-  if (SITE.cv) add(SITE.cv, 'CV (PDF) ↗');
+  if (SITE.linkedin) add(SITE.linkedin, 'LinkedIn');
+  if (SITE.cv) add(SITE.cv, 'CV (PDF)');
 }
 
 export function initYear() { document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); }); }
 
 export function initCore() {
+  initCursor({ reducedMotion });
   initLang();
   initNav();
   initScroll();

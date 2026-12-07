@@ -1,89 +1,163 @@
 import { initCore, reducedMotion, webglAvailable, gsap, ScrollTrigger } from './core/core.js';
 import { mountSim } from './sim/sim-view.js';
 
+// the journey is a story: always start it from the beginning (unless a #section was asked for)
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+if (!location.hash) scrollTo(0, 0);
+
 initCore();
+const root = document.documentElement;
 const hasGL = webglAvailable();
-if (!hasGL) document.documentElement.classList.add('no-webgl');
+if (!hasGL) root.classList.add('no-webgl');
 
-// ---------------------------------------------------------------- hero
-const heroEl = document.querySelector('[data-hero]');
-const heroCanvas = document.querySelector('[data-hero-canvas]');
-if (heroEl && heroCanvas && hasGL) {
-  // separate chunk: text paints first, the hands assemble right after
-  import('./hero/hero.js').then(({ createHero }) => {
-    // fingertips meet in the free band between the buttons and the quick index
-    const layout = () => {
-      const h = heroEl.getBoundingClientRect();
-      const top = heroEl.querySelector('.hero__cta').getBoundingClientRect().bottom - h.top;
-      const bottom = heroEl.querySelector('.hero__index').getBoundingClientRect().top - h.top;
-      if (!(h.height > 0) || bottom <= top) return null;
-      // slightly below the middle of the band: the human hand's knuckles rise above its fingertip
-      return { focus: (top + (bottom - top) * 0.58) / h.height, room: (bottom - top) / h.height };
-    };
-    const hero = createHero(heroCanvas, { reducedMotion, layout });
-    hero.start();
-    document.fonts?.ready.then(() => hero.resize());
-    document.documentElement.classList.add('has-hero');
-    let inView = true;
-    new IntersectionObserver(([e]) => {
-      inView = e.isIntersecting;
-      if (inView) hero.start(); else hero.stop();
-    }).observe(heroEl);
-    document.addEventListener('visibilitychange', () => { if (document.hidden) hero.stop(); else if (inView) hero.start(); });
-    ScrollTrigger.create({ trigger: heroEl, start: 'top top', end: 'bottom top', onUpdate: (st) => hero.setScroll(st.progress) });
-  }).catch((err) => { console.warn('hero disabled', err); document.documentElement.classList.add('no-webgl'); });
-}
-if (heroEl && !reducedMotion) {
-  gsap.to('.hero__copy', { yPercent: -18, opacity: 0, ease: 'none', scrollTrigger: { trigger: heroEl, start: 'top top', end: '70% top', scrub: true } });
-}
+const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const bell = (x, a, b, c, d) => ss(a, b, x) * (1 - ss(c, d, x));
 
-// ---------------------------------------------------------------- robot cards: inspect in 3D on demand
-let active = null; // { name, viewer, stage }
-async function inspect(name, stage, btn) {
-  if (active?.name === name) return;
-  if (active) { active.viewer.dispose(); active.stage.classList.remove('is-live'); active = null; }
-  btn.disabled = true;
-  const status = document.createElement('div');
-  status.className = 'vstatus';
-  status.innerHTML = '<div class="vstatus__ring"></div>';
-  stage.append(status);
-  try {
-    const [{ createViewer }, { CONFIGS }] = await Promise.all([import('./viewer/viewer.js'), import('./viewer/configs.js')]);
-    const viewer = await createViewer(stage, CONFIGS[name], { compact: true, reducedMotion });
-    stage.classList.add('is-live', 'viewer--compact');
-    active = { name, viewer, stage };
-    viewer.setHotspots(false);
-  } catch (err) {
-    console.warn(err);
-    btn.disabled = false;
-  } finally {
-    status.classList.add('is-done');
-    setTimeout(() => status.remove(), 600);
-  }
-}
-document.querySelectorAll('[data-inspect]').forEach((btn) => {
-  if (!hasGL) { btn.hidden = true; return; }
-  btn.addEventListener('click', () => inspect(btn.dataset.inspect, btn.closest('[data-stage]'), btn));
+// ---------------------------------------------------------------- preloader
+const pre = document.querySelector('[data-preloader]');
+const countEl = pre?.querySelector('[data-preload-count]');
+const barEl = pre?.querySelector('[data-preload-bar]');
+// time-based so a throttled background tab still finishes promptly
+let shown = 0, target = 0, lastT = performance.now();
+const paint = () => {
+  if (countEl) countEl.textContent = String(Math.round(shown * 100)).padStart(3, '0');
+  if (barEl) barEl.style.transform = `scaleX(${shown})`;
+};
+const step = () => {
+  const now = performance.now();
+  const dt = Math.min(1, (now - lastT) / 1000);
+  lastT = now;
+  shown += (target - shown) * (1 - Math.exp(-dt * 7));
+  if (target >= 1 && 1 - shown < 0.005) shown = 1;
+  paint();
+};
+(function count() { step(); if (shown < 1) requestAnimationFrame(count); })();
+const until100 = () => new Promise((res) => { (function w() { step(); shown >= 1 ? res() : setTimeout(w, 30); })(); });
+
+// hero title lines rise from masks after the preloader
+const heroLines = [...document.querySelectorAll('.hero__title .ln')].map((ln) => {
+  const inner = document.createElement('span');
+  inner.innerHTML = ln.innerHTML;
+  ln.textContent = '';
+  ln.classList.add('split-line');
+  ln.append(inner);
+  return inner;
 });
-// warm the cache when the robots come into view (model files are ~100–130 kB)
-const robots = document.getElementById('robots');
-if (robots && hasGL) {
-  const io = new IntersectionObserver(([e]) => {
-    if (!e.isIntersecting) return;
-    io.disconnect();
-    const idle = window.requestIdleCallback || ((f) => setTimeout(f, 600));
-    idle(() => { import('./viewer/viewer.js'); });
-  }, { rootMargin: '200px' });
-  io.observe(robots);
+if (!reducedMotion) {
+  gsap.set(heroLines, { yPercent: 110 });
+  gsap.set('[data-intro]', { opacity: 0, y: 24 });
+}
+function playIntro() {
+  if (reducedMotion) return;
+  gsap.to(heroLines, { yPercent: 0, duration: 1.6, ease: 'expo.out', stagger: 0.12, delay: 0.35 });
+  gsap.to('[data-intro]', { opacity: 1, y: 0, duration: 1.4, ease: 'expo.out', stagger: 0.12, delay: 0.7 });
+}
+
+// ---------------------------------------------------------------- the 3D world
+const canvas = document.querySelector('[data-world]');
+let world = null;
+async function boot() {
+  const t0 = performance.now();
+  if (hasGL && canvas) {
+    try {
+      const { World } = await import('./world/world.js');
+      world = new World(canvas, { reducedMotion });
+      await world.init((p) => { target = Math.max(target, p * 0.98); });
+    } catch (err) {
+      console.warn('3D world disabled', err);
+      root.classList.add('no-webgl');
+      world = null;
+    }
+  }
+  await document.fonts?.ready;
+  target = 1;
+  await until100();
+  const wait = Math.max(0, 1100 - (performance.now() - t0));
+  await new Promise((r) => setTimeout(r, wait));
+  pre?.classList.add('is-done');
+  root.classList.remove('is-loading');
+  setTimeout(() => pre?.setAttribute('hidden', ''), 1300);
+  if (world) { world.startIntro(); world.start(); bindBeats(); }
+  playIntro();
+  ScrollTrigger.refresh();
+}
+boot();
+
+// ---------------------------------------------------------------- scroll beats -> world
+function bindBeats() {
+  const panels = { r1: document.querySelector('[data-rpanel="r1"]'), r2: document.querySelector('[data-rpanel="r2"]') };
+  const calls = {
+    r1: { robot: 'balance', el: document.querySelector('[data-callouts="r1"]') },
+    r2: { robot: 'perpetro', el: document.querySelector('[data-callouts="r2"]') },
+  };
+  for (const c of Object.values(calls)) c.items = [...(c.el?.querySelectorAll('[data-anchor]') || [])];
+  const hud = document.querySelector('.journey-hud');
+  const hudIndex = hud?.querySelector('[data-hud-index]');
+  const hudLabel = hud?.querySelector('[data-hud-label]');
+  const hudBar = hud?.querySelector('[data-hud-bar]');
+
+  document.querySelectorAll('[data-beat]').forEach((sec) => {
+    const name = sec.dataset.beat;
+    ScrollTrigger.create({
+      trigger: sec, start: 'top top', end: name === 'hero' ? 'bottom top' : 'bottom bottom', scrub: false,
+      onUpdate: (st) => { world.progress[name] = st.progress; },
+      onRefresh: (st) => { world.progress[name] = st.progress; },
+    });
+  });
+  const journey = document.querySelector('[data-journey]');
+  ScrollTrigger.create({
+    trigger: journey, start: 'top top', end: 'bottom top',
+    onUpdate: (st) => { if (hudBar) hud.style.setProperty('--p', st.progress); },
+    onLeave: () => { world.stop(); canvas.classList.add('is-off'); },
+    onEnterBack: () => { canvas.classList.remove('is-off'); world.start(); },
+  });
+
+  const labels = {
+    en: ['Hands', 'Self-Balancing Robot', 'PerPetro XIAO', 'The rest of the lab'],
+    es: ['Manos', 'Robot autobalanceado', 'PerPetro XIAO', 'El resto del laboratorio'],
+  };
+  world.onFrame = (w) => {
+    const P = w.progress;
+    if (panels.r1) panels.r1.style.setProperty('--show', bell(P.r1, 0.12, 0.26, 0.8, 0.9).toFixed(3));
+    if (panels.r2) panels.r2.style.setProperty('--show', bell(P.r2, 0.3, 0.44, 0.86, 0.94).toFixed(3));
+    const windows = { r1: bell(P.r1, 0.42, 0.52, 0.7, 0.8), r2: bell(P.r2, 0.46, 0.54, 0.8, 0.86) };
+    for (const [k, c] of Object.entries(calls)) {
+      if (!c.el) continue;
+      const show = windows[k];
+      c.el.style.setProperty('--show', show.toFixed(3));
+      if (show < 0.01) continue;
+      for (const item of c.items) {
+        const p = w.project(c.robot, item.dataset.anchor);
+        if (p) item.style.transform = `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0)`;
+      }
+    }
+    if (hud) {
+      const i = P.exit > 0.3 ? 3 : P.r2 > 0.2 ? 2 : P.morph > 0.7 ? 1 : 0;
+      hud.classList.toggle('is-on', P.hero > 0.6 && P.exit < 0.9);
+      const lang = root.dataset.lang === 'es' ? 'es' : 'en';
+      if (hudIndex) hudIndex.textContent = String(i).padStart(2, '0');
+      if (hudLabel && hudLabel.textContent !== labels[lang][i]) hudLabel.textContent = labels[lang][i];
+    }
+  };
 }
 
 // ---------------------------------------------------------------- control lab
 const simRoot = document.querySelector('[data-sim]');
 if (simRoot) mountSim(simRoot, { reducedMotion });
 
-// cards drift a little against the scroll (depth, not decoration)
-if (!reducedMotion) {
-  document.querySelectorAll('.robot-card__poster').forEach((img) => {
-    gsap.fromTo(img, { yPercent: -4 }, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: img.closest('.robot-card'), start: 'top bottom', end: 'bottom top', scrub: true } });
+// ---------------------------------------------------------------- work index: image follows the cursor
+const preview = document.querySelector('[data-preview-float]');
+if (preview && matchMedia('(pointer: fine)').matches) {
+  const img = preview.querySelector('img');
+  let x = 0, y = 0, px = 0, py = 0, on = false;
+  document.querySelectorAll('[data-preview]').forEach((row) => {
+    row.addEventListener('pointerenter', () => { img.src = row.dataset.preview; on = true; preview.classList.add('is-on'); });
+    row.addEventListener('pointerleave', () => { on = false; preview.classList.remove('is-on'); });
   });
+  addEventListener('pointermove', (e) => { x = e.clientX; y = e.clientY; }, { passive: true });
+  (function follow() {
+    px += (x - px) * 0.14; py += (y - py) * 0.14;
+    if (on || preview.classList.contains('is-on')) preview.style.transform = `translate3d(${px + 24}px, ${py - 120}px, 0) rotate(${(x - px) * 0.04}deg)`;
+    requestAnimationFrame(follow);
+  })();
 }

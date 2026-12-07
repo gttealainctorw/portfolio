@@ -60,77 +60,45 @@
 :root {
   color-scheme: dark;
 
-  /* ink & paper */
-  --bg: #0a0a0b;
-  --bg-2: #101012;
-  --surface: #141416;
-  --surface-2: #1a1a1d;
-  --line: rgba(255, 255, 255, 0.08);
-  --line-2: rgba(255, 255, 255, 0.14);
-  --fg: #f2f2ef;
-  --fg-2: #a6a6a1;
-  --fg-3: #6e6e6a;
+  /* ink */
+  --bg: #08090a;
+  --bg-2: #0e0f11;
+  --surface: #121316;
+  --surface-2: #17181c;
+  --line: rgba(236, 235, 230, 0.09);
+  --line-2: rgba(236, 235, 230, 0.16);
+  --fg: #ecebe6;
+  --fg-2: #9c9b96;
+  --fg-3: #63625e;
 
-  /* signal colours */
-  --signal: #e5173f;          /* crimson: reference B highlight; also PerPetro's printed red */
+  /* signal colours, used sparingly */
+  --signal: #ff2a4f;          /* PerPetro's printed red */
   --signal-ink: #ffffff;
-  --amber: #f0a43a;           /* balance robot identity: its gearboxes & rims */
-  --cool: #9fb7c9;
-
-  /* per-page identity (overridden on project pages) */
-  --id: var(--signal);
-  --id-ink: #fff;
+  --amber: #ffb35c;           /* the balancing robot's gearboxes and rims */
+  --id: var(--fg);
+  --id-ink: var(--bg);
 
   /* type */
   --f-display: 'Funnel Display', 'Funnel Sans', ui-sans-serif, system-ui, sans-serif;
   --f-text: 'Funnel Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --f-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
-  /* fluid type scale (clamp: 360px → 1440px) */
-  --t-mega: clamp(3.1rem, 1.6rem + 6.6vw, 8.4rem);
-  --t-h1: clamp(2.5rem, 1.55rem + 4.2vw, 5.6rem);
-  --t-h2: clamp(2rem, 1.35rem + 2.9vw, 4rem);
-  --t-h3: clamp(1.35rem, 1.1rem + 1.05vw, 2rem);
-  --t-lead: clamp(1.12rem, 1.02rem + 0.42vw, 1.38rem);
+  --t-mega: clamp(3.2rem, 0.9rem + 8.2vw, 10.5rem);
+  --t-h1: clamp(2.6rem, 1.2rem + 5vw, 6.6rem);
+  --t-h2: clamp(2.1rem, 1.2rem + 3.2vw, 4.4rem);
+  --t-h3: clamp(1.35rem, 1.1rem + 0.9vw, 1.9rem);
+  --t-lead: clamp(1.1rem, 1rem + 0.35vw, 1.3rem);
   --t-body: 1.0625rem;
   --t-small: 0.9375rem;
-  --t-label: 0.71875rem;     /* 11.5px mono labels */
+  --t-meta: 0.78rem;
 
-  --track-display: -0.035em;
-  --track-h: -0.025em;
-  --track-label: 0.14em;
+  --track-display: -0.045em;
+  --track-h: -0.03em;
 
-  /* space */
-  --gutter: clamp(16px, 4vw, 48px);
-  --maxw: 1360px;
-  --radius: 14px;
-  --radius-sm: 8px;
+  --gutter: clamp(18px, 4.2vw, 64px);
+  --maxw: 1520px;
+  --radius: 4px;
 
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
-}
-
-/* The lab is designed dark-first; a light variant keeps contrast for viewers who ask for it. */
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    color-scheme: light;
-    --bg: #f3f2ee;
-    --bg-2: #ebe9e4;
-    --surface: #ffffff;
-    --surface-2: #f7f6f2;
-    --line: rgba(10, 10, 11, 0.1);
-    --line-2: rgba(10, 10, 11, 0.18);
-    --fg: #0b0b0c;
-    --fg-2: #4b4b48;
-    --fg-3: #7a7a75;
-    --signal: #d0102f;
-    --amber: #b86d00;
-  }
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #0a0a0b; --bg-2: #101012; --surface: #141416; --surface-2: #1a1a1d;
-  --line: rgba(255, 255, 255, 0.08); --line-2: rgba(255, 255, 255, 0.14);
-  --fg: #f2f2ef; --fg-2: #a6a6a1; --fg-3: #6e6e6a;
-  --signal: #e5173f; --amber: #f0a43a;
+  --ease: cubic-bezier(0.19, 1, 0.22, 1);       /* expo out */
+  --ease-io: cubic-bezier(0.77, 0, 0.175, 1);   /* expo in-out */
 }

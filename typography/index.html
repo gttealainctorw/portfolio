@@ -33,16 +33,15 @@
 </head>
 <body>
   <header class="nav" data-nav>
-    <a class="logo" href="../" aria-label="Alain — home">alain<i>.</i><small>lab</small></a>
+    <a class="logo" href="../" aria-label="Alain — home" data-transition>alain<i>.</i>lab</a>
     <nav class="nav__links" id="nav-links" aria-label="Primary">
-      <a href="../#robots"><span lang="en">Robots</span><span lang="es">Robots</span></a>
-      <a href="#system"><span lang="en">System</span><span lang="es">Sistema</span></a>
-      <a href="#evidence"><span lang="en">Evidence</span><span lang="es">Evidencia</span></a>
+      <a href="../#robots" data-cursor-hover><span lang="en">Robots</span><span lang="es">Robots</span></a>
+      <a href="#system" data-cursor-hover><span lang="en">System</span><span lang="es">Sistema</span></a>
+      <a href="#evidence" data-cursor-hover><span lang="en">Evidence</span><span lang="es">Evidencia</span></a>
     </nav>
     <div class="nav__end">
       <div class="lang" role="group" aria-label="Language / Idioma">
-        <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
-        <button type="button" data-set-lang="es" aria-pressed="false">ES</button>
+        <button type="button" data-set-lang="en" aria-pressed="true">EN</button><span aria-hidden="true">/</span><button type="button" data-set-lang="es" aria-pressed="false">ES</button>
       </div>
       <button class="nav__menu" type="button" aria-controls="nav-links" aria-expanded="false" data-menu><span></span><b class="sr-only">Menu</b></button>
     </div>

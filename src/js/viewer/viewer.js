@@ -4,7 +4,8 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer, RenderPass, EffectPass, BloomEffect, ToneMappingEffect, ToneMappingMode, VignetteEffect, NoiseEffect, SMAAEffect, BlendFunction } from 'postprocessing';
+import { createStudioEnvironment, createContactShadow } from '../world/studio.js';
 
 const EASE = (t) => 1 - Math.pow(1 - t, 4);
 const lang = () => document.documentElement.dataset.lang === 'es' ? 'es' : 'en';
@@ -53,7 +54,7 @@ export async function createViewer(host, config, opts = {}) {
   // ---------------- renderer ----------------
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: false, stencil: false, powerPreference: 'high-performance' });
   } catch (e) {
     host.classList.add('viewer--failed');
     throw e;
@@ -62,16 +63,14 @@ export async function createViewer(host, config, opts = {}) {
   let dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
   renderer.setPixelRatio(dpr);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = config.exposure ?? 1.0;
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.NoToneMapping;          // AgX in the composer
+  renderer.shadowMap.enabled = false;                   // soft contact shadows instead
 
   const scene = new THREE.Scene();
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const envTex = pmrem.fromScene(new RoomEnvironment(), 0.03).texture;
+  scene.background = new THREE.Color(0x08090a);
+  const envTex = createStudioEnvironment(renderer);
   scene.environment = envTex;
-  scene.environmentIntensity = config.envIntensity ?? 0.9;
+  scene.environmentIntensity = config.envIntensity ?? 0.95;
 
   const camera = new THREE.PerspectiveCamera(32, 1, 0.005, 20);
   const controls = new OrbitControls(camera, canvas);
@@ -81,6 +80,16 @@ export async function createViewer(host, config, opts = {}) {
   controls.autoRotate = !reducedMotion;
   controls.autoRotateSpeed = 0.55;
   controls.zoomToCursor = true;
+
+  // cinematic post: gentle bloom on highlights, AgX, vignette, film grain, SMAA
+  const composer = new EffectComposer(renderer, { frameBufferType: THREE.HalfFloatType });
+  composer.addPass(new RenderPass(scene, camera));
+  const grain = new NoiseEffect({ blendFunction: BlendFunction.OVERLAY });
+  grain.blendMode.opacity.value = 0.08;
+  const fx = [new BloomEffect({ mipmapBlur: true, luminanceThreshold: 0.85, luminanceSmoothing: 0.2, intensity: 0.45, radius: 0.6 }),
+    new ToneMappingEffect({ mode: ToneMappingMode.AGX }), new VignetteEffect({ offset: 0.35, darkness: 0.5 }), grain];
+  if (tier === 'high') fx.push(new SMAAEffect());
+  composer.addPass(new EffectPass(camera, ...fx));
 
   // lights
   const hemi = new THREE.HemisphereLight(0xffffff, 0x1a1a1e, 0.55);
@@ -140,13 +149,16 @@ export async function createViewer(host, config, opts = {}) {
   const studioMats = new Map();
   model.traverse((o) => {
     if (o.isMesh) {
-      o.castShadow = true;
-      o.receiveShadow = true;
-      studioMats.set(o, o.material);
-      if (config.materials) {
-        const m = config.materials(o, o.material);
-        if (m) { o.material = m; studioMats.set(o, m); }
-      }
+      const src = o.material;
+      let m = new THREE.MeshPhysicalMaterial({
+        color: src.color, roughness: Math.max(0.3, src.roughness ?? 0.5), metalness: src.metalness ?? 0,
+        clearcoat: (src.metalness ?? 0) > 0.5 ? 0 : 0.25, clearcoatRoughness: 0.45,
+      });
+      if (config.materials) { const alt = config.materials(o, m); if (alt) m = alt; }
+      src.dispose?.();
+      o.material = m;
+      studioMats.set(o, m);
+      o.layers.enable(1);          // casts the contact shadow
     }
   });
   const explodeNodes = [];
@@ -187,13 +199,12 @@ export async function createViewer(host, config, opts = {}) {
 
   // ---------------- ground ----------------
   const groundSize = radius * 9;
-  const shadowPlane = new THREE.Mesh(new THREE.PlaneGeometry(groundSize, groundSize), new THREE.ShadowMaterial({ opacity: 0.3 }));
-  shadowPlane.rotation.x = -Math.PI / 2;
-  shadowPlane.receiveShadow = true;
-  scene.add(shadowPlane);
+  const shadow = createContactShadow(renderer, { width: radius * 5, depth: radius * 5, far: size.y * 1.4, resolution: tier === 'high' ? 1024 : 512, blur: 2.6, opacity: 0.85, darkness: 1.5 });
+  scene.add(shadow.group);
+  const shadowPlane = shadow.group;
   const grid = new THREE.Mesh(new THREE.PlaneGeometry(groundSize, groundSize), new THREE.ShaderMaterial({
     vertexShader: GRID_VS, fragmentShader: GRID_FS, transparent: true, depthWrite: false,
-    uniforms: { uColor: { value: new THREE.Color(config.gridColor ?? 0xffffff) }, uScale: { value: groundSize / 0.01 }, uOpacity: { value: 0.22 } },
+    uniforms: { uColor: { value: new THREE.Color(config.gridColor ?? 0xffffff) }, uScale: { value: groundSize / 0.01 }, uOpacity: { value: 0.1 } },
     extensions: { derivatives: true },
   }));
   grid.rotation.x = -Math.PI / 2;
@@ -255,7 +266,7 @@ export async function createViewer(host, config, opts = {}) {
       }
       m.castShadow = next !== 'wire';
     }
-    grid.material.uniforms.uOpacity.value = next === 'wire' ? 0.45 : 0.22;
+    grid.material.uniforms.uOpacity.value = next === 'wire' ? 0.4 : next === 'tech' ? 0.2 : 0.1;
     shadowPlane.visible = next !== 'wire';
     host.dataset.mode = next;
     kick();
@@ -426,6 +437,7 @@ export async function createViewer(host, config, opts = {}) {
     const r = host.getBoundingClientRect();
     const w = Math.max(1, Math.round(r.width)), h = Math.max(1, Math.round(r.height));
     renderer.setSize(w, h, false);
+    composer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     kick();
@@ -504,7 +516,8 @@ export async function createViewer(host, config, opts = {}) {
       dust.rotation.y += dt * 0.02;
     }
     if (dirty || active) {
-      renderer.render(scene, camera);
+      shadow.update(scene);
+      composer.render();
       updateOverlay();
       frameCount++;
       dirty = false;
@@ -552,7 +565,7 @@ export async function createViewer(host, config, opts = {}) {
       });
       for (const m of parts) { m.userData.hlMat?.dispose(); studioMats.get(m)?.dispose?.(); }
       [techMat, ghostMat, edgeMatTech, edgeMatWire].forEach((m) => m.dispose());
-      envTex.dispose(); pmrem.dispose();
+      envTex.dispose(); composer.dispose(); shadow.dispose();
       renderer.dispose();
       renderer.forceContextLoss();
       canvas.remove(); overlay.remove();

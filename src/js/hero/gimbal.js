@@ -18,10 +18,10 @@ function glowTexture() {
   c.width = c.height = 128;
   const x = c.getContext('2d');
   const g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
-  g.addColorStop(0, 'rgba(255,245,235,1)');
-  g.addColorStop(0.18, 'rgba(255,170,120,0.55)');
-  g.addColorStop(0.45, 'rgba(229,23,63,0.16)');
-  g.addColorStop(1, 'rgba(229,23,63,0)');
+  g.addColorStop(0, 'rgba(255,246,236,0.9)');
+  g.addColorStop(0.12, 'rgba(255,196,150,0.35)');
+  g.addColorStop(0.4, 'rgba(255,120,90,0.06)');
+  g.addColorStop(1, 'rgba(255,90,80,0)');
   x.fillStyle = g;
   x.fillRect(0, 0, 128, 128);
   const t = new THREE.CanvasTexture(c);
@@ -93,7 +93,7 @@ export function createGimbal({ lowPower = false } = {}) {
   group.add(coreMesh);
 
   const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture(), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
-  glow.scale.setScalar(3.4);
+  glow.scale.setScalar(2.6);
   group.add(glow);
 
   const light = new THREE.PointLight(0xff7a52, 4, 3, 1.5);
@@ -121,7 +121,7 @@ export function createGimbal({ lowPower = false } = {}) {
     coreMat.uniforms.uFade.value = fade;
     ringMat.opacity = pinMat.opacity = fade;
     glow.material.opacity = fade * (0.85 + 0.15 * Math.sin(t * 1.7));
-    glow.scale.setScalar(3.4 * (1 + scrollP * 0.8));
+    glow.scale.setScalar(2.6 * (1 + scrollP * 0.8));
     light.intensity = 4 * fade;
     sparkMat.opacity = 0.9 * fade;
     for (let i = 0; i < N; i++) {

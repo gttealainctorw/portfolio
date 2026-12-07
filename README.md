@@ -17,7 +17,7 @@ Deploy `dist/` to any static host. For GitHub Pages as a **user site** (`gtteala
 ## Pages
 | Path | What |
 |---|---|
-| `/` | Hero (procedural 3D hands as halftone particles + gimbal), manifesto, robot cards with on-demand 3D, control lab (live simulation), more work, documents, about, contact |
+| `/` | A single 3D world under the scroll: particle hands and a gimbal, which dissolve and re-form as the balancing robot, which prints itself layer by layer, explodes with callouts, then becomes PerPetro, which walks with its firmware keyframes. Then the control lab (live simulation), work index, documents, about, contact |
 | `/robots/balance/` | Self-balancing robot: 10 chapters, 3D twin with simulated push, gain-tuning simulation lab |
 | `/robots/perpetro/` | PerPetro XIAO: 10 chapters, 3D model that plays the six firmware routines, latency and recognition results |
 | `/typography/` | Type specimen and the evidence behind the typeface |
@@ -31,7 +31,10 @@ Deploy `dist/` to any static host. For GitHub Pages as a **user site** (`gtteala
 index.html, robots/*/index.html, typography/index.html
 src/styles/     tokens.css (fonts, colours, type scale), base.css, main.css, project.css, viewer.css
 src/js/core/    language, navigation, Lenis + GSAP scroll, reveals, page transitions
-src/js/hero/    hands.js (procedural hands), hero.js (halftone particle renderer), gimbal.js
+src/js/world/   world.js (renderer, post-processing, camera choreography), particles.js (morphing points),
+                handShapes.js / sample.js (surface sampling), robots.js (print reveal, explode, poses), studio.js (environment, contact shadows)
+src/js/hero/    hands.js (procedural hand rigs), gimbal.js
+src/js/ui/      cursor.js
 src/js/viewer/  viewer.js (three.js engineering viewer), configs.js (per-robot identity, callouts, routines)
 src/js/sim/     balance-sim.js (port of the MATLAB model + firmware controller), sim-view.js (scope + side view)
 public/models/  optimised GLB + licence; public/fonts/ WOFF2 + OFL; public/img/ posters and figures
@@ -43,8 +46,9 @@ docs/           TYPOGRAPHY.md, REFERENCES.md, 3D-PIPELINE.md, stl-inspection.jso
 
 ## Stack and why
 - **Vite 8** multi-page build, vanilla ES modules. No framework: the site is content first.
-- **three.js 0.187** for the hero and viewers (one lazy chunk), **GSAP 3.15 + ScrollTrigger** for scroll-linked
-  motion, **Lenis 1.3** for smooth wheel scrolling (disabled with reduced motion).
+- **three.js 0.187** for the world and viewers (one lazy chunk), **pmndrs postprocessing 6.39** (bloom, AgX, vignette,
+  grain, SMAA), **GSAP 3.15 + ScrollTrigger + SplitText** for scroll-linked motion and text reveals, **Lenis 1.3** for
+  smooth wheel scrolling (disabled with reduced motion).
 - **glTF-Transform + meshoptimizer** for model delivery. Python stdlib for STL parsing and assembly.
 - Fonts: **Funnel Display / Funnel Sans** (identified in the reference video) and **JetBrains Mono**, all OFL.
 
