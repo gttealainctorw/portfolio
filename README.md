@@ -24,7 +24,6 @@ Deploy `dist/` to any static host. For GitHub Pages as a **user site** (`gtteala
 
 ## Things to fill in
 - `src/js/site.config.js` — email, LinkedIn, CV. Left empty on purpose; nothing personal is published by default.
-- A social preview image (`og:image`, 1200×630) is not set yet.
 
 ## Structure
 ```
@@ -37,7 +36,7 @@ src/js/sim/     balance-sim.js (port of the MATLAB model + firmware controller),
 public/models/  optimised GLB + licence; public/fonts/ WOFF2 + OFL; public/img/ posters and figures
 models-src/     original STL files, untouched
 tools/          stl_to_gltf.py, optimize_models.mjs, inspect_stl.py, find_openings.py, prepare_images.py,
-                copy_fonts.mjs, test_sim.mjs, capture.html (+ vite-plugin-capture.js, dev only), vendor/build_twin.py
+                copy_fonts.mjs, test_sim.mjs, capture.html and og.html (+ vite-plugin-capture.js, dev only), vendor/build_twin.py
 docs/           TYPOGRAPHY.md, REFERENCES.md, 3D-PIPELINE.md, stl-inspection.json, type-compare.html
 ```
 
