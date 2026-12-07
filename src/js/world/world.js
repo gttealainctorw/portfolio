@@ -51,6 +51,7 @@ export class World {
     this.camera.position.copy(this.camPos);
     this.viewOffset = { x: 0, y: 0 };
     this.heroFocus = null;   // where the fingertips should sit (fraction of the viewport from the top), set by the page
+    this.netFocus = null;    // portrait only: where the network's centre should sit, below its text panel
 
     scene.environment = createStudioEnvironment(renderer);
     scene.environmentIntensity = 0.95;
@@ -322,7 +323,13 @@ export class World {
     this.camera.position.copy(this.camPos);
     this.camera.lookAt(this.camTarget);
     this.viewOffset.x = lerp(this.viewOffset.x, offX, damp);
-    const oy = this.portrait ? lerp(0, -0.12, ss(0.4, 1, P.morph)) : 0;
+    let oy = this.portrait ? lerp(0, -0.12, ss(0.4, 1, P.morph)) : 0;
+    if (this.portrait && this.netFocus != null) {
+      // the network sits in the free band under its panel (a positive offset would lift it into the text)
+      const netOy = Math.min(-0.12, 0.5 - this.netFocus);
+      if (P.exit > 0) oy = lerp(netOy, -0.12, ss(0, 0.6, P.exit));
+      else if (P.r3 > 0) oy = lerp(-0.12, netOy, ss(0.0, 0.3, P.r3));
+    }
     this.viewOffset.y = lerp(this.viewOffset.y, oy, damp);
     if (Math.abs(this.viewOffset.x) > 1e-4 || Math.abs(this.viewOffset.y) > 1e-4) {
       this.camera.setViewOffset(this.w, this.h, this.viewOffset.x * this.w, this.viewOffset.y * this.h, this.w, this.h);

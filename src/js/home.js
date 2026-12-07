@@ -114,6 +114,16 @@ function bindBeats() {
   const netWinner = document.querySelector('[data-callouts="r3"] [data-anchor="winner"]');
   const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
   let netFrame = -1;
+  // on portrait screens the panel sits on top: aim the network at the band between it and the bottom edge
+  const netFocus = () => {
+    const panel = panels.r3, sticky = panel?.parentElement;
+    if (!panel || !sticky) return;
+    const bottom = panel.getBoundingClientRect().bottom - sticky.getBoundingClientRect().top;
+    world.netFocus = (bottom + sticky.offsetHeight) / 2 / sticky.offsetHeight;
+  };
+  netFocus();
+  addEventListener('resize', netFocus);
+  if (panels.r3) new ResizeObserver(netFocus).observe(panels.r3);   // fonts, language switch
   for (const c of Object.values(calls)) c.items = [...(c.el?.querySelectorAll('[data-anchor]') || [])];
   const hud = document.querySelector('.journey-hud');
   const hudIndex = hud?.querySelector('[data-hud-index]');
