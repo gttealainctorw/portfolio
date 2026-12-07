@@ -102,11 +102,18 @@ boot();
 
 // ---------------------------------------------------------------- scroll beats -> world
 function bindBeats() {
-  const panels = { r1: document.querySelector('[data-rpanel="r1"]'), r2: document.querySelector('[data-rpanel="r2"]') };
+  const panels = Object.fromEntries(['r1', 'r2', 'r3'].map((k) => [k, document.querySelector(`[data-rpanel="${k}"]`)]));
   const calls = {
     r1: { robot: 'balance', el: document.querySelector('[data-callouts="r1"]') },
     r2: { robot: 'perpetro', el: document.querySelector('[data-callouts="r2"]') },
+    r3: { robot: 'network', el: document.querySelector('[data-callouts="r3"]') },
   };
+  // the result callout follows whichever camera frame the network is computing
+  const netPred = document.querySelector('[data-net-pred]');
+  const netMargins = [...document.querySelectorAll('[data-net-margin]')];
+  const netWinner = document.querySelector('[data-callouts="r3"] [data-anchor="winner"]');
+  const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  let netFrame = -1;
   for (const c of Object.values(calls)) c.items = [...(c.el?.querySelectorAll('[data-anchor]') || [])];
   const hud = document.querySelector('.journey-hud');
   const hudIndex = hud?.querySelector('[data-hud-index]');
@@ -130,14 +137,25 @@ function bindBeats() {
   });
 
   const labels = {
-    en: ['Hands', 'Self-Balancing Robot', 'PerPetro XIAO', 'The rest of the lab'],
-    es: ['Manos', 'Robot autobalanceado', 'PerPetro XIAO', 'El resto del laboratorio'],
+    en: ['Hands', 'Self-Balancing Robot', 'PerPetro XIAO', 'Ternary Digit Recognizer', 'The rest of the lab'],
+    es: ['Manos', 'Robot autobalanceado', 'PerPetro XIAO', 'Reconocedor ternario', 'El resto del laboratorio'],
   };
   world.onFrame = (w) => {
     const P = w.progress;
     if (panels.r1) panels.r1.style.setProperty('--show', bell(P.r1, 0.12, 0.26, 0.8, 0.9).toFixed(3));
     if (panels.r2) panels.r2.style.setProperty('--show', bell(P.r2, 0.3, 0.44, 0.86, 0.94).toFixed(3));
-    const windows = { r1: bell(P.r1, 0.42, 0.52, 0.7, 0.8), r2: bell(P.r2, 0.46, 0.54, 0.8, 0.86) };
+    if (panels.r3) panels.r3.style.setProperty('--show', bell(P.r3, 0.2, 0.3, 0.88, 0.95).toFixed(3));
+    const windows = { r1: bell(P.r1, 0.42, 0.52, 0.7, 0.8), r2: bell(P.r2, 0.46, 0.54, 0.8, 0.86), r3: bell(P.r3, 0.27, 0.34, 0.86, 0.92) };
+    const net = w.netState;
+    if (net && netWinner) {
+      if (net.frame !== netFrame) {
+        netFrame = net.frame;
+        const f = w.network.frames[net.frame];
+        if (netPred) netPred.textContent = String(f.pred);
+        netMargins.forEach((el) => { el.textContent = fmt(f.margin); });
+      }
+      netWinner.style.opacity = (windows.r3 * ss(0.8, 0.95, net.p)).toFixed(3);
+    }
     for (const [k, c] of Object.entries(calls)) {
       if (!c.el) continue;
       const show = windows[k];
@@ -149,7 +167,7 @@ function bindBeats() {
       }
     }
     if (hud) {
-      const i = P.exit > 0.3 ? 3 : P.r2 > 0.2 ? 2 : P.morph > 0.7 ? 1 : 0;
+      const i = P.exit > 0.3 ? 4 : P.r3 > 0.15 ? 3 : P.r2 > 0.2 ? 2 : P.morph > 0.7 ? 1 : 0;
       hud.classList.toggle('is-on', P.hero > 0.6 && P.exit < 0.9);
       const lang = root.dataset.lang === 'es' ? 'es' : 'en';
       if (hudIndex) hudIndex.textContent = String(i).padStart(2, '0');

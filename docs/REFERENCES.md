@@ -49,7 +49,7 @@ in Three.js* (MeshSurfaceSampler) and the GSAP free-plugins demos; the pmndrs `p
 
 | Technique seen on studio sites | Adopted here |
 |---|---|
-| One persistent WebGL world; scroll moves the camera through depth, each section is a beat (entrance, hold, exit) | `src/js/world/world.js`: hero → morph → robot 01 → robot 02 → exit, driven by ScrollTrigger progress with inertial camera damping |
+| One persistent WebGL world; scroll moves the camera through depth, each section is a beat (entrance, hold, exit) | `src/js/world/world.js`: hero → morph → robot 01 → robot 02 → ternary network → exit, driven by ScrollTrigger progress with inertial camera damping |
 | Particles that disperse and re-form into objects | 44k points (20k on phones) sampled with MeshSurfaceSampler from the hands and from both CAD models; one shader morphs between pairs with a staggered swirl |
 | A single physically lit hero object | Robots rendered with MeshPhysicalMaterial (clearcoat on PLA) in a code-built studio environment (soft boxes, strip lights), plus soft contact shadows |
 | Cinematic post-processing | pmndrs `postprocessing` 6.39.6: mipmap bloom, AgX tone mapping, vignette, film grain, SMAA |

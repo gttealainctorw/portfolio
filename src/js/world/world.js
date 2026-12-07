@@ -10,11 +10,14 @@ import { Particles } from './particles.js';
 import { handShape } from './handShapes.js';
 import { sampleObject, dustShape, shuffleShape } from './sample.js';
 import { loadRobot } from './robots.js';
+import { createNetwork } from './network.js';
 import { createGimbal } from '../hero/gimbal.js';
 import { CONFIGS } from '../viewer/configs.js';
 
 const BG = 0x08090a;
 const FLOOR_Y = -1.15;
+const MINT = 0x6ef2c6;
+const NET_POS = new THREE.Vector3(0.25, 0.12, 0);
 const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const lerp = (a, b, t) => a + (b - a) * t;
 const bell = (x, a, b, c, d) => ss(a, b, x) * (1 - ss(c, d, x));
@@ -26,7 +29,7 @@ export class World {
     const coarse = matchMedia('(pointer: coarse)').matches;
     this.tier = coarse || (navigator.hardwareConcurrency || 8) <= 4 ? 'low' : 'high';
     this.count = this.tier === 'high' ? 44000 : 20000;
-    this.progress = { hero: 0, morph: 0, r1: 0, r2: 0, exit: 0 };
+    this.progress = { hero: 0, morph: 0, r1: 0, r2: 0, r3: 0, exit: 0 };
     this.pointer = new THREE.Vector2(0, 0);
     this.pointerTarget = new THREE.Vector2(0, 0);
     this.running = false;
@@ -93,6 +96,7 @@ export class World {
     let p1 = 0, p2 = 0;
     const report = () => onProgress(0.15 + 0.7 * (p1 + p2) / 2);
     onProgress(0.05);
+    const netData = fetch(`${import.meta.env.BASE_URL}data/ternary.json`).then((r) => { if (!r.ok) throw new Error(`ternary.json ${r.status}`); return r.json(); });
     const [balance, perpetro] = await Promise.all([
       loadRobot(CONFIGS.balance, { height: 2.25, scanColor: 0xffb35c, onProgress: (e) => { if (e.total) { p1 = e.loaded / e.total; report(); } } }),
       loadRobot(CONFIGS.perpetro, { height: 1.75, scanColor: 0xff2a4f, onProgress: (e) => { if (e.total) { p2 = e.loaded / e.total; report(); } } }),
@@ -106,6 +110,12 @@ export class World {
     this.robots = { balance, perpetro };
     onProgress(0.88);
 
+    // the ternary digit recognizer: its real weights and activations on two camera frames
+    await document.fonts?.load('500 44px "JetBrains Mono"').catch(() => {});
+    this.network = createNetwork(await netData, { identity: MINT });
+    this.network.group.position.copy(NET_POS);
+    this.scene.add(this.network.group);
+
     // particle shapes, all with the same point count
     const n = this.count;
     const lift = (c) => new THREE.Color().copy(c).lerp(new THREE.Color(1, 1, 1), 0.22).addScalar(0.04);
@@ -114,6 +124,11 @@ export class World {
       balance: shuffleShape(sampleObject(balance.stage, n, (m) => lift(m.material.color))),
       perpetro: shuffleShape(sampleObject(perpetro.stage, n, (m) => lift(m.material.color))),
       dust: dustShape(n),
+      network: (() => {
+        const s = shuffleShape(this.network.shape(n));
+        for (let i = 0; i < s.pos.length; i += 3) { s.pos[i] += NET_POS.x; s.pos[i + 1] += NET_POS.y; s.pos[i + 2] += NET_POS.z; }
+        return s;
+      })(),
     };
     this.particles = new Particles(n, { size: this.tier === 'high' ? 3.3 : 3.8 });
     this.particles.setPair(this.shapes.hands, this.shapes.balance);
@@ -131,8 +146,10 @@ export class World {
     this.resize();
     // compile everything now so the first scroll never stalls
     for (const r of [balance, perpetro]) r.stage.visible = true;
+    this.network.update(0, 1, 1);
     this.renderer.compile(this.scene, this.camera);
     for (const r of [balance, perpetro]) r.stage.visible = false;
+    this.network.update(0, 0, 0);
     onProgress(1);
     this.bind();
   }
@@ -198,9 +215,14 @@ export class World {
       scan1 = lerp(scan1, b1.min.y - 0.05, ss(0.84, 1.0, P.r1));
     }
     let mix, scanY, scanOn, scanColor;
+    // the network's solid layers take over from the particles while it computes
+    const netVis = P.exit > 0 ? 0 : ss(0.17, 0.3, P.r3) * (1 - ss(0.9, 0.99, P.r3));
     if (P.exit > 0) {
-      this.particles.setPair(this.shapes.perpetro, this.shapes.dust);
-      mix = ss(0.0, 0.7, P.exit); scanOn = 0; scanY = -100; scanColor = 0xff2a4f;
+      this.particles.setPair(this.shapes.network, this.shapes.dust);
+      mix = ss(0.0, 0.7, P.exit); scanOn = 0; scanY = -100; scanColor = MINT;
+    } else if (P.r3 > 0) {
+      this.particles.setPair(this.shapes.perpetro, this.shapes.network);
+      mix = ss(0.0, 0.22, P.r3); scanOn = 0; scanY = -100; scanColor = MINT;
     } else if (P.r2 > 0) {
       this.particles.setPair(this.shapes.balance, this.shapes.perpetro);
       mix = ss(0.02, 0.24, P.r2);
@@ -217,7 +239,7 @@ export class World {
     u.uScanOn.value = scanOn;
     u.uScanColor.value.setHex(scanColor);
     u.uTurb.value = this.reducedMotion ? 0 : 1;
-    u.uAlpha.value = 0.9 * (1 - ss(0.75, 1, P.exit));
+    u.uAlpha.value = 0.9 * (1 - ss(0.75, 1, P.exit)) * (1 - 0.86 * netVis);
 
     // ----- solid robots
     balance.setScan(scan1);
@@ -232,8 +254,15 @@ export class World {
     balance.stage.rotation.y = 0;
     perpetro.stage.rotation.y = 0;
 
+    // ----- the network: frame A computes, then frame B
+    const second = P.r3 >= 0.6;
+    const pNet = second ? THREE.MathUtils.clamp((P.r3 - 0.6) / 0.27, 0, 1) : THREE.MathUtils.clamp((P.r3 - 0.25) / 0.32, 0, 1);
+    this.network.update(second ? 1 : 0, this.reducedMotion && netVis > 0 ? Math.max(pNet, 0.999) : pNet, netVis);
+    this.netState = { frame: second ? 1 : 0, p: pNet, vis: netVis };
+
     // ----- floor, shadow, rim colour
     const onStage = Math.max(ss(0, 0.2, P.r1) * (1 - ss(0.9, 1, P.r1)), ss(0.22, 0.4, P.r2) * (1 - ss(0.92, 1, P.r2)));
+    // (the network floats: no floor or contact shadow under it)
     this.floor.material.uniforms.uOpacity.value = onStage * 0.9;
     this.shadow.material.opacity = onStage * 0.8;
     this.rim.color.setHex(P.r2 > 0 ? 0xff2a4f : 0xffb35c);
@@ -260,9 +289,17 @@ export class World {
       return [new THREE.Vector3(Math.sin(a) * Math.cos(e) * r, ty + Math.sin(e) * r, Math.cos(a) * Math.cos(e) * r), new THREE.Vector3(0, ty, 0)];
     };
     let pos, tgt, offX = 0;
+    // the network is wide: a narrower angle on portrait screens keeps it inside the frame
+    const netAz = (x) => this.portrait ? lerp(60, 72, x) : lerp(34, 48, x);
+    const netR = this.portrait ? 11 : 12.4;
     if (P.exit > 0) {
-      const [p2, t2] = orbit(150, 20, 9.0 * f);
-      pos = p2.lerp(new THREE.Vector3(0, 3.2, 13 * f), ss(0, 1, P.exit)); tgt = t2; offX = lerp(0.17, 0, ss(0, 0.6, P.exit));
+      const [p2, t2] = orbit(netAz(1), 16, netR * f, 0.1);
+      pos = p2.lerp(new THREE.Vector3(0, 3.2, 13 * f), ss(0, 1, P.exit)); tgt = t2; offX = lerp(-0.22, 0, ss(0, 0.6, P.exit));
+    } else if (P.r3 > 0) {
+      // swing round from PerPetro's last angle while the particles fly, then a slow orbit of the network
+      const arrive = ss(0.0, 0.26, P.r3), drift = ss(0.26, 1.0, P.r3);
+      const [pa, ta] = orbit(lerp(150, netAz(drift), arrive), lerp(20, lerp(10, 16, drift), arrive), lerp(9.2, netR, arrive) * f, lerp(-0.25, 0.1, arrive));
+      pos = pa; tgt = ta; offX = lerp(0.2, -0.22, ss(0.0, 0.3, P.r3));
     } else if (P.r2 > 0) {
       const [pa, ta] = orbit(lerp(-40, 150, ss(0.0, 1.0, P.r2)), lerp(14, 20, P.r2), lerp(10.2, 9.2, ss(0.3, 0.6, P.r2)) * f, -0.25);
       pos = pa; tgt = ta; offX = 0.2;
@@ -300,7 +337,7 @@ export class World {
     u.uMouseF.value = this.reducedMotion ? 0 : lerp(0.4, 0.12, ss(0, 0.5, P.morph));
     // keep point size constant on screen when the camera dollies out on phones
     u.uSize.value = (this.tier === 'high' ? 3.3 : 3.8) * Math.max(1, f * 0.85);
-    this.bloom.intensity = lerp(1.25, 0.75, onStage);
+    this.bloom.intensity = lerp(lerp(1.25, 0.75, onStage), 0.95, netVis);
 
     this.shadow.update(this.scene);
     this.composer.render(dt);
@@ -309,7 +346,7 @@ export class World {
 
   /** Screen position (CSS px) of a robot anchor, or null when behind the camera. */
   project(robot, key, out = new THREE.Vector3()) {
-    const a = this.robots[robot]?.anchors[key];
+    const a = (robot === 'network' ? this.network : this.robots[robot])?.anchors[key];
     if (!a) return null;
     a.getWorldPosition(out).project(this.camera);
     if (out.z > 1) return null;
@@ -321,6 +358,7 @@ export class World {
     for (const [ev, fn] of this.listeners) removeEventListener(ev, fn);
     this.particles?.dispose();
     Object.values(this.robots || {}).forEach((r) => r.dispose());
+    this.network?.dispose();
     this.shadow.dispose();
     this.composer.dispose();
     this.scene.environment?.dispose();

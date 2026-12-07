@@ -1,7 +1,7 @@
 # alain.lab — engineering portfolio
 
 A bilingual (EN/ES) portfolio presented as an engineering lab: a particle-hands hero, two robots you can inspect
-in 3D from their original CAD files, a live port of the balancing robot's MATLAB controller, and case studies
+in 3D from their original CAD files, the ternary digit recognizer drawn from its real weights, a live port of the balancing robot's MATLAB controller, and case studies
 written only from what the repositories document.
 
 ```
@@ -17,7 +17,7 @@ Deploy `dist/` to any static host. For GitHub Pages as a **user site** (`gtteala
 ## Pages
 | Path | What |
 |---|---|
-| `/` | A single 3D world under the scroll: particle hands and a gimbal, which dissolve and re-form as the balancing robot, which prints itself layer by layer, explodes with callouts, then becomes PerPetro, which walks with its firmware keyframes. Then the control lab (live simulation), work index, documents, about, contact |
+| `/` | A single 3D world under the scroll: particle hands and a gimbal, which dissolve and re-form as the balancing robot, which prints itself layer by layer, explodes with callouts, then becomes PerPetro, which walks with its firmware keyframes, then becomes the Ternary Digit Recognizer: two real camera frames go through its real weights (input, 256 ternary neurons, 10 scores). Then the control lab (live simulation), work index, documents, about, contact |
 | `/robots/balance/` | Self-balancing robot: 10 chapters, 3D twin with simulated push, gain-tuning simulation lab |
 | `/robots/perpetro/` | PerPetro XIAO: 10 chapters, 3D model that plays the six firmware routines, latency and recognition results |
 | `/typography/` | Type specimen and the evidence behind the typeface |
@@ -31,15 +31,17 @@ index.html, robots/*/index.html, typography/index.html
 src/styles/     tokens.css (fonts, colours, type scale), base.css, main.css, project.css, viewer.css
 src/js/core/    language, navigation, Lenis + GSAP scroll, reveals, page transitions
 src/js/world/   world.js (renderer, post-processing, camera choreography), particles.js (morphing points),
-                handShapes.js / sample.js (surface sampling), robots.js (print reveal, explode, poses), studio.js (environment, contact shadows)
+                handShapes.js / sample.js (surface sampling), robots.js (print reveal, explode, poses), studio.js (environment, contact shadows),
+                network.js (the ternary network scene, from public/data/ternary.json)
 src/js/hero/    hands.js (procedural hand rigs), gimbal.js
 src/js/ui/      cursor.js
 src/js/viewer/  viewer.js (three.js engineering viewer), configs.js (per-robot identity, callouts, routines)
 src/js/sim/     balance-sim.js (port of the MATLAB model + firmware controller), sim-view.js (scope + side view)
 public/models/  optimised GLB + licence; public/fonts/ WOFF2 + OFL; public/img/ posters and figures
+public/data/    ternary.json: two camera frames run through the recognizer's model (see tools/export_ternary.mjs)
 models-src/     original STL files, untouched
 tools/          stl_to_gltf.py, optimize_models.mjs, inspect_stl.py, find_openings.py, prepare_images.py,
-                copy_fonts.mjs, test_sim.mjs, capture.html and og.html (+ vite-plugin-capture.js, dev only), vendor/build_twin.py
+                copy_fonts.mjs, test_sim.mjs, export_ternary.mjs, capture.html and og.html (+ vite-plugin-capture.js, dev only), vendor/build_twin.py
 docs/           TYPOGRAPHY.md, REFERENCES.md, 3D-PIPELINE.md, stl-inspection.json, type-compare.html
 ```
 
@@ -54,6 +56,9 @@ docs/           TYPOGRAPHY.md, REFERENCES.md, 3D-PIPELINE.md, stl-inspection.jso
 ## Validation done
 - `node tools/test_sim.mjs`: the JS port reproduces the MATLAB README's stated results (≈ 0.14 m/s at 60 %
   joystick; push recovery < 4.5°, measured 2.39°), and falls without the speed loop, as the README explains.
+- `node tools/export_ternary.mjs <dir>` runs the recognizer's own bit-exact `digits.js` and `model.json`
+  (github.com/gttealainctorw/ternary-digit-recognizer, `docs/demo/`) on two of its real camera frames: it predicts
+  4 (margin 3 749) and 8 (margin 3 344), the labels of both frames. The scene draws those exact values.
 - Checked in the browser at 1440×900 and 375×812: layout without horizontal overflow, both viewers, explode,
   callouts, poses, simulated push, language switch, reduced-motion paths.
 - `npm run build` passes. Initial JS on the home page ≈ 53 kB gzip; three.js ≈ 147 kB gzip loaded lazily.

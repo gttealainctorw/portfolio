@@ -11,6 +11,7 @@ main { position: relative; z-index: 1; }
 .beat--hero { height: 100svh; min-height: 620px; }
 .beat--morph { height: 190vh; }
 .beat--robot { height: 340vh; }
+.beat--net { height: 460vh; }
 .beat--exit { height: 150vh; }
 .beat__sticky { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; align-items: center; }
 
@@ -77,6 +78,9 @@ main { position: relative; z-index: 1; }
 .callout b { font: 500 15px/1.2 var(--f-display); color: var(--fg); letter-spacing: -0.01em; }
 .callout::before { content: ''; position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: var(--id); box-shadow: 0 0 0 5px color-mix(in srgb, var(--id) 22%, transparent); }
 .callout::after { content: ''; position: absolute; left: 6px; top: 0; width: 14px; height: 1px; background: var(--id); }
+.callout { transition: opacity .3s; }
+.callout--result b { font: 500 34px/1 var(--f-display); color: var(--id); letter-spacing: -0.03em; }
+.callout--result i { font-style: normal; }
 @media (max-width: 900px) { .callouts { display: none; } }
 
 /* journey HUD */

@@ -75,6 +75,7 @@
   --signal: #ff2a4f;          /* PerPetro's printed red */
   --signal-ink: #ffffff;
   --amber: #ffb35c;           /* the balancing robot's gearboxes and rims */
+  --mint: #6ef2c6;            /* the ternary network's neurons */
   --id: var(--fg);
   --id-ink: var(--bg);
 

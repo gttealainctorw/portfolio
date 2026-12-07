@@ -83,7 +83,7 @@
       <section class="beat beat--robot" id="robots" data-beat="r1" style="--id:var(--amber)">
         <div class="beat__sticky">
           <article class="rpanel wrap" data-rpanel="r1">
-            <p class="rpanel__index num"><span>01</span><span class="dim"> / 02</span></p>
+            <p class="rpanel__index num"><span>01</span><span class="dim"> / 03</span></p>
             <h2 class="rpanel__name"><span class="ln">Self-Balancing</span> <span class="ln">Robot</span></h2>
             <p class="rpanel__desc"><span lang="en">A two-wheeled inverted pendulum held upright by a 200 Hz cascade controller: an angle PID inside a speed loop that infers velocity from the motor command, because there are no encoders.</span><span lang="es">Un péndulo invertido de dos ruedas que se mantiene erguido con un control en cascada a 200 Hz: un PID de ángulo dentro de un lazo de velocidad que la infiere del comando a los motores, porque no hay encoders.</span></p>
             <dl class="rpanel__facts">
@@ -106,7 +106,7 @@
       <section class="beat beat--robot beat--right" data-beat="r2" style="--id:var(--signal)">
         <div class="beat__sticky">
           <article class="rpanel wrap" data-rpanel="r2">
-            <p class="rpanel__index num"><span>02</span><span class="dim"> / 02</span></p>
+            <p class="rpanel__index num"><span>02</span><span class="dim"> / 03</span></p>
             <h2 class="rpanel__name"><span class="ln">PerPetro</span> <span class="ln">XIAO</span></h2>
             <p class="rpanel__desc"><span lang="en">A 3D-printed quadruped that obeys spoken commands. Wake word, speech recognition and motion all run on a Seeed XIAO ESP32-S3 Sense, with no cloud. Keep scrolling: it walks with the real firmware keyframes.</span><span lang="es">Un cuadrúpedo impreso en 3D que obedece comandos de voz. Palabra de activación, reconocimiento y movimiento corren en una Seeed XIAO ESP32-S3 Sense, sin nube. Sigue deslizando: camina con los cuadros clave reales del firmware.</span></p>
             <dl class="rpanel__facts">
@@ -124,12 +124,35 @@
         </div>
       </section>
 
+      <!-- PROJECT 03: the ternary network, with its real weights ───── -->
+      <section class="beat beat--robot beat--net" data-beat="r3" style="--id:var(--mint)">
+        <div class="beat__sticky">
+          <article class="rpanel wrap" data-rpanel="r3">
+            <p class="rpanel__index num"><span>03</span><span class="dim"> / 03</span></p>
+            <h2 class="rpanel__name"><span class="ln">Ternary Digit</span> <span class="ln">Recognizer</span></h2>
+            <p class="rpanel__desc"><span lang="en">A neural network that reads handwritten digits with integer arithmetic only, on an ESP32-S3 and in VHDL on an FPGA. What you see are its real weights and activations on two camera frames, computed with the project's own bit-exact code.</span><span lang="es">Una red neuronal que lee dígitos escritos a mano solo con aritmética entera, en un ESP32-S3 y en VHDL sobre una FPGA. Lo que ves son sus pesos y activaciones reales con dos cuadros de la cámara, calculados con el propio código bit a bit del proyecto.</span></p>
+            <dl class="rpanel__facts">
+              <div><dt>MNIST</dt><dd class="num">98.43 %</dd></div>
+              <div><dt><span lang="en">Model</span><span lang="es">Modelo</span></dt><dd class="num">17 448 B</dd></div>
+              <div><dt><span lang="en">FPGA, network</span><span lang="es">FPGA, red</span></dt><dd class="num">1.1 ms</dd></div>
+            </dl>
+            <a class="link-cta" href="https://gttealainctorw.github.io/ternary-digit-recognizer/" target="_blank" rel="noopener" data-cursor-hover><span lang="en">Open the live demo</span><span lang="es">Abrir la demo</span><i aria-hidden="true">↗</i></a>
+          </article>
+          <div class="callouts" data-callouts="r3" aria-hidden="true">
+            <div class="callout" data-anchor="frame"><b>116 × 116</b><span lang="en">Real camera frame</span><span lang="es">Cuadro real de la cámara</span></div>
+            <div class="callout" data-anchor="input"><b>14 × 14</b><span lang="en">Input, values 0–4</span><span lang="es">Entrada, valores 0–4</span></div>
+            <div class="callout" data-anchor="hidden"><b lang="en">256 neurons</b><b lang="es">256 neuronas</b><span lang="en">Weights −1, 0, +1: no multiplies</span><span lang="es">Pesos −1, 0, +1: sin multiplicar</span></div>
+            <div class="callout callout--result" data-anchor="winner"><b data-net-pred>4</b><span lang="en">margin <i data-net-margin>3 749</i></span><span lang="es">margen <i data-net-margin>3 749</i></span></div>
+          </div>
+        </div>
+      </section>
+
       <!-- EXIT ─────────────────────────────────────────────── -->
       <section class="beat beat--exit" data-beat="exit">
         <div class="beat__sticky">
           <p class="exit-line wrap" data-words>
-            <span lang="en">Two machines. One habit: <em>model it, build it, measure it.</em></span>
-            <span lang="es">Dos máquinas. Un hábito: <em>modelarlo, construirlo, medirlo.</em></span>
+            <span lang="en">Three projects. One habit: <em>model it, build it, measure it.</em></span>
+            <span lang="es">Tres proyectos. Un hábito: <em>modelarlo, construirlo, medirlo.</em></span>
           </p>
         </div>
       </section>
