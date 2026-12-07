@@ -77,7 +77,24 @@ async function boot() {
   pre?.classList.add('is-done');
   root.classList.remove('is-loading');
   setTimeout(() => pre?.setAttribute('hidden', ''), 1300);
-  if (world) { world.startIntro(); world.start(); bindBeats(); }
+  if (world) {
+    // fingertips meet in the free band between the headline and the text under it
+    const heroBeat = document.querySelector('.beat--hero');
+    const heroFocus = () => {
+      const title = document.querySelector('.hero__title'), foot = document.querySelector('.hero__foot');
+      if (!title || !foot || !heroBeat || scrollY > 4) return;
+      heroBeat.style.height = '';
+      // short screens: grow the hero just enough to leave a band for the hands
+      const need = innerHeight * 0.26 - (foot.getBoundingClientRect().top - title.getBoundingClientRect().bottom);
+      if (need > 0) heroBeat.style.height = `${heroBeat.offsetHeight + need}px`;
+      const top = title.getBoundingClientRect().bottom, bottom = Math.min(innerHeight, foot.getBoundingClientRect().top);
+      if (bottom > top) world.heroFocus = (top + (bottom - top) * 0.55) / innerHeight;
+      ScrollTrigger.refresh();
+    };
+    heroFocus();
+    addEventListener('resize', heroFocus);
+    world.startIntro(); world.start(); bindBeats();
+  }
   playIntro();
   ScrollTrigger.refresh();
 }

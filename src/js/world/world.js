@@ -47,6 +47,7 @@ export class World {
     this.camTarget = new THREE.Vector3(0, 0.75, 0);
     this.camera.position.copy(this.camPos);
     this.viewOffset = { x: 0, y: 0 };
+    this.heroFocus = null;   // where the fingertips should sit (fraction of the viewport from the top), set by the page
 
     scene.environment = createStudioEnvironment(renderer);
     scene.environmentIntensity = 0.95;
@@ -249,6 +250,11 @@ export class World {
     this.pointer.lerp(this.pointerTarget, 1 - Math.exp(-dt * 3));
     const f = this.fit;
     const heroPos = new THREE.Vector3(0, 1.0, 9.6 * f), heroTgt = new THREE.Vector3(0, this.portrait ? 1.9 : 0.8, 0);
+    if (this.heroFocus != null) {
+      // a point at y = 0 appears at fraction 0.5 + ty / visH of the screen height when the camera aims at y = ty
+      const visH = 2 * Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2)) * heroPos.length();
+      heroTgt.y = THREE.MathUtils.clamp(this.heroFocus - 0.5, -0.2, 0.32) * visH;
+    }
     const orbit = (az, el, r, ty = 0.05) => {
       const a = THREE.MathUtils.degToRad(az), e = THREE.MathUtils.degToRad(el);
       return [new THREE.Vector3(Math.sin(a) * Math.cos(e) * r, ty + Math.sin(e) * r, Math.cos(a) * Math.cos(e) * r), new THREE.Vector3(0, ty, 0)];
